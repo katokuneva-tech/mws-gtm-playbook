@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MWS AI &mdash; Enterprise GTM Playbook</title>
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface2: #1a1a26;
+  --border: #2a2a3a;
+  --text: #e0e0e8;
+  --text2: #8888a0;
+  --accent: #6366f1;
+  --accent2: #818cf8;
+  --green: #34d399;
+  --red: #f87171;
+  --orange: #fbbf24;
+  --cyan: #22d3ee;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Sidebar */
+.sidebar {
+  position: fixed; top: 0; left: 0; width: 280px; height: 100vh;
+  background: var(--surface); border-right: 1px solid var(--border);
+  overflow-y: auto; z-index: 100; padding: 24px 0;
+  transition: transform 0.3s;
+}
+.sidebar-header { padding: 0 20px 20px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+.sidebar-header h2 { font-size: 15px; font-weight: 700; color: var(--accent2); letter-spacing: -0.3px; }
+.sidebar-header p { font-size: 11px; color: var(--text2); margin-top: 4px; }
+.nav-group { margin-bottom: 8px; }
+.nav-group-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text2); padding: 8px 20px 4px; }
+.nav-link {
+  display: block; padding: 6px 20px; font-size: 13px; color: var(--text2);
+  cursor: pointer; transition: all 0.15s; border-left: 2px solid transparent;
+}
+.nav-link:hover { color: var(--text); background: var(--surface2); }
+.nav-link.active { color: var(--accent2); border-left-color: var(--accent); background: rgba(99,102,241,0.08); }
+
+/* Main */
+.main { margin-left: 280px; padding: 40px 48px 80px; max-width: 1100px; }
+
+/* Hamburger */
+.hamburger { display: none; position: fixed; top: 16px; left: 16px; z-index: 200; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; cursor: pointer; color: var(--text); font-size: 20px; }
+
+/* Hero */
+.hero { margin-bottom: 48px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+.hero h1 { font-size: 32px; font-weight: 800; letter-spacing: -1px; line-height: 1.2; background: linear-gradient(135deg, var(--accent2), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero .subtitle { font-size: 16px; color: var(--text2); margin-top: 8px; }
+.hero .meta { font-size: 12px; color: var(--text2); margin-top: 12px; }
+.hero .meta span { display: inline-block; margin-right: 16px; }
+
+/* Stats row */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 32px 0; }
+.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+.stat-card .number { font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+.stat-card .label { font-size: 12px; color: var(--text2); margin-top: 4px; }
+.stat-card .sublabel { font-size: 11px; color: var(--text2); margin-top: 2px; }
+.stat-card.green .number { color: var(--green); }
+.stat-card.red .number { color: var(--red); }
+.stat-card.orange .number { color: var(--orange); }
+.stat-card.accent .number { color: var(--accent2); }
+.stat-card.cyan .number { color: var(--cyan); }
+
+/* Section */
+section { margin-bottom: 56px; scroll-margin-top: 24px; }
+section h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+section h3 { font-size: 16px; font-weight: 600; margin: 24px 0 12px; color: var(--accent2); }
+section h4 { font-size: 14px; font-weight: 600; margin: 16px 0 8px; }
+p, li { font-size: 14px; line-height: 1.7; }
+p { margin-bottom: 12px; }
+ul, ol { padding-left: 20px; margin-bottom: 12px; }
+li { margin-bottom: 4px; }
+strong { color: #fff; }
+blockquote { border-left: 3px solid var(--accent); padding: 12px 16px; background: rgba(99,102,241,0.06); border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; font-style: italic; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: var(--surface2); font-weight: 600; text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--border); white-space: nowrap; }
+td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr:hover td { background: rgba(99,102,241,0.04); }
+
+/* Cards */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 16px 0; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+.card h4 { margin: 0 0 8px; font-size: 15px; color: #fff; }
+.card p { font-size: 13px; color: var(--text2); margin-bottom: 0; }
+.card .tag { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 6px; font-weight: 600; margin-top: 8px; }
+.tag-green { background: rgba(52,211,153,0.15); color: var(--green); }
+.tag-red { background: rgba(248,113,113,0.15); color: var(--red); }
+.tag-accent { background: rgba(99,102,241,0.15); color: var(--accent2); }
+.tag-orange { background: rgba(251,191,36,0.15); color: var(--orange); }
+.tag-cyan { background: rgba(34,211,238,0.15); color: var(--cyan); }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 24px; margin: 20px 0; }
+.timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.timeline-item { position: relative; margin-bottom: 20px; }
+.timeline-item::before { content: ''; position: absolute; left: -20px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+.timeline-item.danger::before { background: var(--red); }
+.timeline-item.success::before { background: var(--green); }
+.timeline-item.warn::before { background: var(--orange); }
+.timeline-item .time { font-size: 11px; font-weight: 700; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; }
+.timeline-item .desc { font-size: 13px; margin-top: 2px; }
+
+/* Code / pre */
+pre { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; overflow-x: auto; font-size: 12px; font-family: 'JetBrains Mono', 'Fira Code', monospace; margin: 16px 0; white-space: pre; }
+
+/* Verdict box */
+.verdict { background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2); border-radius: 12px; padding: 16px 20px; margin: 16px 0; }
+.verdict-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent2); margin-bottom: 6px; }
+
+/* Warning box */
+.warning { background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.2); border-radius: 12px; padding: 16px 20px; margin: 16px 0; }
+.warning-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--red); margin-bottom: 6px; }
+
+/* Success box */
+.success-box { background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.2); border-radius: 12px; padding: 16px 20px; margin: 16px 0; }
+.success-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--green); margin-bottom: 6px; }
+
+/* Orange box */
+.orange-box { background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.2); border-radius: 12px; padding: 16px 20px; margin: 16px 0; }
+.orange-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--orange); margin-bottom: 6px; }
+
+/* Bar chart */
+.bar-chart { margin: 16px 0; }
+.bar-row { display: flex; align-items: center; margin-bottom: 8px; }
+.bar-label { width: 140px; font-size: 12px; color: var(--text2); flex-shrink: 0; }
+.bar-track { flex: 1; height: 24px; background: var(--surface2); border-radius: 6px; overflow: hidden; position: relative; }
+.bar-fill { height: 100%; border-radius: 6px; display: flex; align-items: center; padding-left: 8px; font-size: 11px; font-weight: 600; color: #fff; transition: width 0.8s ease; }
+.bar-value { margin-left: 8px; font-size: 12px; color: var(--text2); flex-shrink: 0; width: 80px; text-align: right; }
+
+/* Checklist */
+.checklist { list-style: none; padding: 0; }
+.checklist li { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; display: flex; align-items: flex-start; gap: 8px; }
+.checklist li::before { content: ''; display: inline-block; width: 16px; height: 16px; border: 2px solid var(--border); border-radius: 4px; flex-shrink: 0; margin-top: 2px; }
+
+/* Tabs */
+.tabs { display: flex; gap: 0; margin: 16px 0 0; border-bottom: 2px solid var(--border); }
+.tab-btn { background: none; border: none; color: var(--text2); padding: 10px 20px; font-size: 13px; font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.15s; }
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--accent2); border-bottom-color: var(--accent); }
+.tab-panel { display: none; padding: 16px 0; }
+.tab-panel.active { display: block; }
+
+/* Collapsible */
+details { margin: 8px 0; }
+details summary { cursor: pointer; padding: 12px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--accent2); user-select: none; transition: background 0.15s; }
+details summary:hover { background: var(--surface2); }
+details[open] summary { border-radius: 8px 8px 0 0; border-bottom: none; }
+details .details-content { padding: 16px; background: var(--surface); border: 1px solid var(--border); border-top: none; border-radius: 0 0 8px 8px; }
+
+/* Progress bar */
+.progress-wrap { margin: 8px 0; }
+.progress-label { font-size: 12px; color: var(--text2); margin-bottom: 4px; display: flex; justify-content: space-between; }
+.progress-bar { height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 4px; }
+.progress-fill.green { background: var(--green); }
+.progress-fill.accent { background: var(--accent); }
+.progress-fill.orange { background: var(--orange); }
+.progress-fill.red { background: var(--red); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .hamburger { display: block; }
+  .main { margin-left: 0; padding: 60px 16px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .card-grid { grid-template-columns: 1fr; }
+  pre { font-size: 11px; }
+  .hero h1 { font-size: 24px; }
+  .tabs { flex-wrap: wrap; }
+  .tab-btn { font-size: 12px; padding: 8px 12px; }
+  .bar-label { width: 100px; font-size: 11px; }
+}
+</style>
+</head>
+<body>
+
+<button class="hamburger" onclick="document.querySelector('.sidebar').classList.toggle('open')">&#9776;</button>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2>MWS AI GTM Playbook</h2>
+    <p>v1.0 &middot; 14 апреля 2026</p>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">Overview</div>
+    <a class="nav-link" href="#summary">Executive Summary</a>
+    <a class="nav-link" href="#ranking">Ranking компаний</a>
+    <a class="nav-link" href="#go-nogo">GO / NO-GO</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">Россети</div>
+    <a class="nav-link" href="#rosseti-profile">Профиль</a>
+    <a class="nav-link" href="#rosseti-entry">Entry Point</a>
+    <a class="nav-link" href="#rosseti-timeline">Timeline</a>
+    <a class="nav-link" href="#rosseti-pricing">Pricing</a>
+    <a class="nav-link" href="#rosseti-stakeholders">Stakeholders</a>
+    <a class="nav-link" href="#rosseti-competitive">Конкуренты</a>
+    <a class="nav-link" href="#rosseti-kpi">KPI</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">АФК Система</div>
+    <a class="nav-link" href="#afk-profile">Профиль / Медси</a>
+    <a class="nav-link" href="#afk-entry">Entry Point</a>
+    <a class="nav-link" href="#afk-mws">vs MWS AI</a>
+    <a class="nav-link" href="#afk-timeline">Timeline</a>
+    <a class="nav-link" href="#afk-scale">Масштабирование</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">Дом РФ</div>
+    <a class="nav-link" href="#domrf">Краткая карточка</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">Pipeline</div>
+    <a class="nav-link" href="#pipeline">3 сценария</a>
+    <a class="nav-link" href="#unit-economics">Unit Economics</a>
+    <a class="nav-link" href="#breakeven">Break-even</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">Риски</div>
+    <a class="nav-link" href="#risks">Топ-5 рисков</a>
+    <a class="nav-link" href="#planbc">Plan B / Plan C</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">Action Plan</div>
+    <a class="nav-link" href="#next30">Первые 30 дней</a>
+    <a class="nav-link" href="#checklists">Чеклисты</a>
+    <a class="nav-link" href="#contacts">Карта контактов</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">Deep Research</div>
+    <a class="nav-link" href="#deep-rosseti">Россети Intel</a>
+    <a class="nav-link" href="#deep-afk">АФК Intel</a>
+    <a class="nav-link" href="#deep-domrf">Дом РФ Intel</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">Критический анализ</div>
+    <a class="nav-link" href="#steelmanning">Steelmanning</a>
+    <a class="nav-link" href="#adversarial">Adversarial</a>
+    <a class="nav-link" href="#verification">Верификация</a>
+    <a class="nav-link" href="#synthesis">Синтез</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">Приложения</div>
+    <a class="nav-link" href="#glossary">Глоссарий</a>
+    <a class="nav-link" href="#elevators">Elevator Pitches</a>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- ==================== HERO ==================== -->
+<div class="hero" id="summary">
+  <h1>MWS AI: Enterprise GTM Playbook</h1>
+  <p class="subtitle">Россети, АФК Система, Дом РФ &mdash; полный план захода с on-premise AI-платформой</p>
+  <div class="meta">
+    <span>Версия 1.0</span>
+    <span>14 апреля 2026</span>
+    <span>Горизонт: 3 года (Q2 2026 &ndash; Q2 2029)</span>
+    <span>Метод: Deep Research + Deal Simulation + Диалектический анализ</span>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat-card accent">
+    <div class="number">122M</div>
+    <div class="label">Pipeline базовый (руб, 3 года)</div>
+    <div class="sublabel">Диапазон: 57M &ndash; 285M</div>
+  </div>
+  <div class="stat-card cyan">
+    <div class="number">3&ndash;10M</div>
+    <div class="label">Первый контракт (руб)</div>
+    <div class="sublabel">Скорректирован с 30&ndash;80M</div>
+  </div>
+  <div class="stat-card orange">
+    <div class="number">24&ndash;30</div>
+    <div class="label">Break-even (месяц)</div>
+    <div class="sublabel">Базовый сценарий</div>
+  </div>
+  <div class="stat-card green">
+    <div class="number">35&ndash;45%</div>
+    <div class="label">Вероятность базового</div>
+    <div class="sublabel">Скорректирована Phase 3</div>
+  </div>
+  <div class="stat-card red">
+    <div class="number">250&ndash;350M</div>
+    <div class="label">Runway необходим (руб)</div>
+    <div class="sublabel">Burn rate: 8&ndash;12M/мес</div>
+  </div>
+</div>
+
+<div class="verdict">
+  <div class="verdict-title">GO / NO-GO рекомендация</div>
+  <p><strong>GO &mdash; но ИНАЧЕ.</strong> Возможность реальна. Окно в Россети открыто, on-premise = структурный барьер для конкурентов, Медси &mdash; валидная точка входа. Но текущий план содержит 3 критических ошибки: (1) переоценка скорости &mdash; госкорпорации не покупают за 6 месяцев; (2) переоценка deal size первого контракта в 2-3 раза; (3) АФК Система &mdash; не второй приоритетный клиент, а опцион из-за MWS AI как preferred vendor внутри холдинга.</p>
+</div>
+
+<div class="warning">
+  <div class="warning-title">Главный риск</div>
+  <p><strong>Отсутствие артикулированного конкурентного преимущества.</strong> "On-prem + low-code платформа агентов" &mdash; это категория, не дифференциация. Без отраслевой глубины (RAG-модели для энергетики, сертификация ФСТЭК, интеграция с 1С, доказанные кейсы) MWS AI будет "ещё одной платформой" без шансов против Сбера, Яндекса или внутренней разработки клиента.</p>
+</div>
+
+<div class="success-box">
+  <div class="success-title">Главное преимущество</div>
+  <p><strong>Структурный барьер on-premise для субъектов КИИ.</strong> 187-ФЗ и 152-ФЗ требуют on-premise для критической инфраструктуры и персональных данных. Это исключает YandexGPT (cloud-only) и затрудняет GigaChat Enterprise (cloud-first). Окно открыто на 12&ndash;18 месяцев.</p>
+</div>
+
+
+<!-- ==================== RANKING ==================== -->
+<section id="ranking">
+<h2>Ranking целевых компаний</h2>
+
+<div class="table-wrap">
+<table>
+<tr><th>Параметр</th><th>Россети</th><th>АФК / Медси</th><th>Дом РФ</th></tr>
+<tr><td><strong>Deal size Year 1</strong></td><td>3&ndash;10M руб</td><td>3&ndash;15M руб</td><td>Не рекомендуется</td></tr>
+<tr><td><strong>Deal size Year 3</strong></td><td>60&ndash;150M руб</td><td>30&ndash;60M руб (только Медси)</td><td>15&ndash;40M руб</td></tr>
+<tr><td><strong>Сложность входа</strong></td><td>Высокая (223-ФЗ, КИИ)</td><td>Средняя (частная, pre-IPO)</td><td>Высокая (госкомпания, 1500 IT)</td></tr>
+<tr><td><strong>Конкурентная среда</strong></td><td>Низкая &mdash; AI не занят</td><td>Высокая &mdash; MWS AI preferred</td><td>Высокая &mdash; Sever.ai, своя платформа</td></tr>
+<tr><td><strong>Скорость закрытия</strong></td><td>12&ndash;18 мес</td><td>6&ndash;9 мес (Медси)</td><td>12&ndash;18 мес</td></tr>
+<tr><td><strong>Стратегическая ценность</strong></td><td>Максимальная &mdash; flagship</td><td>Средняя &mdash; кейс медицина</td><td>Средняя &mdash; стройотрасль</td></tr>
+<tr><td><strong>Масштабирование</strong></td><td>45 ДЗО, идентичные процессы</td><td>Блокируется MWS AI (15&ndash;25%)</td><td>1500 IT предпочтут строить сами</td></tr>
+<tr><td><strong>IT-бюджет</strong></td><td>25&ndash;35 млрд руб/год</td><td>2&ndash;3 млрд руб (Медси)</td><td>8&ndash;12 млрд руб/год</td></tr>
+<tr><td><strong>On-premise</strong></td><td>Обязательно (КИИ, 187-ФЗ)</td><td>Обязательно (медПД, 152-ФЗ)</td><td>Обязательно (госданные)</td></tr>
+<tr><td><strong>Приоритет</strong></td><td style="color:var(--green);font-weight:700">#1 ОСНОВНОЙ</td><td style="color:var(--orange);font-weight:700">#2 ТАКТИЧЕСКИЙ</td><td style="color:var(--text2);font-weight:700">#3 ОТЛОЖЕННЫЙ</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ==================== GO/NOGO ==================== -->
+<section id="go-nogo">
+<h2>Условия GO</h2>
+<div class="card-grid">
+  <div class="card"><h4>1. Пересмотр приоритетов</h4><p>Россети &mdash; 100% GTM-фокус. АФК &mdash; только Медси, без иллюзий о холдинге. Дом РФ &mdash; отложенный.</p></div>
+  <div class="card"><h4>2. Удлинение timeline +50-100%</h4><p>Первый полноценный контракт через 15&ndash;18 мес, не 6&ndash;12.</p></div>
+  <div class="card"><h4>3. Снижение deal size</h4><p>Первый контракт 3&ndash;10M руб, не 30&ndash;80M. Снимает барьер 223-ФЗ.</p></div>
+  <div class="card"><h4>4. Отраслевая глубина</h4><p>RAG-модели для энергетики (НТД, ГОСТы, ТБ), сертификация ФСТЭК, интеграция с 1С.</p></div>
+  <div class="card"><h4>5. MVP + Реестр Минцифры</h4><p>До первого контакта с клиентом. Без этого &mdash; 0 шансов.</p></div>
+</div>
+</section>
+
+<!-- ==================== РОССЕТИ ПРОФИЛЬ ==================== -->
+<section id="rosseti-profile">
+<h2>Россети: Профиль клиента</h2>
+
+<div class="stats">
+  <div class="stat-card accent"><div class="number">1 834</div><div class="label">Выручка (млрд руб, 2025)</div></div>
+  <div class="stat-card cyan"><div class="number">235K</div><div class="label">Сотрудники</div></div>
+  <div class="stat-card green"><div class="number">45</div><div class="label">ДЗО</div></div>
+  <div class="stat-card orange"><div class="number">25&ndash;35</div><div class="label">IT-бюджет (млрд руб/год)</div></div>
+</div>
+
+<div class="card-grid">
+  <div class="card"><h4>Инфраструктура</h4><p>2.6 млн км ЛЭП, 611 700 подстанций, 82 субъекта РФ. Субъект КИИ, закупки по 223-ФЗ.</p></div>
+  <div class="card"><h4>Ключевой IT-процесс</h4><p>Импортозамещение SAP на 1С (бюджет 2+ млрд руб, 2024&ndash;2026). Разрушает текущий IT-ландшафт &mdash; открывает окно для новых поставщиков.</p></div>
+  <div class="card"><h4>Ключевое ЛПР</h4><p><strong>Константин Кравченко</strong> (зам ГД по ЦТ). Единственный человек, отвечающий за AI и ЦТ по всей Группе. KPI: реализация Стратегии ЦТ 2024&ndash;2027.</p></div>
+  <div class="card"><h4>Стратегия ЦТ</h4><p>Утверждена в сентябре 2024 на 2024&ndash;2027 с прогнозом до 2030. Приоритеты: AI, 100% отечественное ПО, единая цифровая архитектура.</p></div>
+</div>
+
+<h3>Ключевые ДЗО</h3>
+<div class="table-wrap">
+<table>
+<tr><th>ДЗО</th><th>Регион</th><th>Выручка</th><th>Примечание</th></tr>
+<tr><td><strong>Россети Московский Регион</strong></td><td>Москва и МО</td><td>~285 млрд руб</td><td>Крупнейшее, цифровизация 85%, рост ЦТ +113% г/г</td></tr>
+<tr><td>Россети Ленэнерго</td><td>СПб и ЛО</td><td>~143 млрд руб</td><td>ЦТ-бюджет 3.68 млрд (+56% г/г)</td></tr>
+<tr><td>Россети Центр</td><td>ЦФО</td><td>~130+ млрд руб</td><td></td></tr>
+<tr><td>Россети Урал</td><td>Свердловская, Челябинская, Пермь</td><td></td><td></td></tr>
+<tr><td>Россети Тюмень</td><td>ХМАО, ЯНАО</td><td></td><td>Замена SAP: 148.2M руб</td></tr>
+<tr><td>Россети Томск</td><td>Томская обл.</td><td></td><td>Износ сетей ~77.8%</td></tr>
+<tr><td>Россети Сев. Кавказ</td><td>СКФО</td><td></td><td>Наибольшие потери в сетях</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ==================== РОССЕТИ ENTRY POINT ==================== -->
+<section id="rosseti-entry">
+<h2>Россети: Entry Point</h2>
+
+<div class="success-box">
+  <div class="success-title">Продукт: Copilot для НТД/ОРД</div>
+  <p>Copilot для нормативно-технической и организационно-распорядительной документации. Не затрагивает КИИ. Мгновенный wow-effect. Масштабируемость на всю Группу (235 000 потенциальных пользователей).</p>
+</div>
+
+<h3>Сравнение entry points</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Критерий</th><th>Copilot НТД</th><th>AI-агент контакт-центра</th><th>Платформа для ТОиР</th></tr>
+<tr><td>Порог входа</td><td style="color:var(--green)">Низкий (документы)</td><td>Средний (CRM)</td><td style="color:var(--red)">Высокий (SCADA, КИИ)</td></tr>
+<tr><td>Time-to-first-value</td><td style="color:var(--green)">3&ndash;5 дней</td><td>2&ndash;4 недели</td><td>2&ndash;3 месяца</td></tr>
+<tr><td>Затрагивает КИИ</td><td style="color:var(--green)">Нет</td><td>Нет</td><td style="color:var(--red)">Да</td></tr>
+<tr><td>Потенциальных пользователей</td><td><strong>235 000</strong></td><td>500&ndash;1 000</td><td>5 000&ndash;10 000</td></tr>
+<tr><td>Wow-effect на workshop</td><td style="color:var(--green)">Высокий</td><td>Средний</td><td>Низкий</td></tr>
+</table>
+</div>
+
+<h3>Первое ДЗО: Россети Московский Регион</h3>
+<p>Крупнейшее ДЗО (выручка ~285 млрд руб.), уровень цифровизации 85%, рост расходов на ЦТ +113% г/г, географическая близость (Москва), активный переход на 1С (бюджет ~400 млн руб.).</p>
+
+<h3>ROI для клиента</h3>
+<div class="card-grid">
+  <div class="card"><h4>Copilot по НТД</h4><p>Экономия 30&ndash;60 мин/день x 5 000 офисных сотрудников = <strong>50&ndash;100 млн руб/год</strong></p><span class="tag tag-green">Высокий ROI</span></div>
+  <div class="card"><h4>HR-copilot</h4><p>Снижение нагрузки на HR-службу на 30&ndash;40% = <strong>15&ndash;30 млн руб/год</strong></p><span class="tag tag-green">Быстрый эффект</span></div>
+  <div class="card"><h4>AI-агенты для отчётности</h4><p>Экономия 2 000&ndash;4 000 человеко-часов/мес по Группе = <strong>15&ndash;30 млн руб/год</strong></p><span class="tag tag-accent">Масштабируемый</span></div>
+</div>
+
+<h3>PMF Mapping: Продукт x Боль</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Боль Россети</th><th>Platform</th><th>AI Force</th><th>Copilots</th><th>Приоритет</th></tr>
+<tr><td>Поиск по НТД/ОРД (235K чел.)</td><td>&mdash;</td><td>&mdash;</td><td><strong>PRIMARY</strong></td><td style="color:var(--green)">1 &mdash; точка входа</td></tr>
+<tr><td>Контактный центр (техприсоединение)</td><td>Оркестрация</td><td>Настройка агента</td><td>Copilot оператора</td><td>2</td></tr>
+<tr><td>Консолидация отчётности (45 ДЗО)</td><td><strong>PRIMARY</strong></td><td>Шаблоны агентов</td><td>Аналитический copilot</td><td>3</td></tr>
+<tr><td>HR-вопросы (235K чел.)</td><td>&mdash;</td><td>HR-бот</td><td><strong>PRIMARY</strong></td><td>4</td></tr>
+<tr><td>Планирование ТОиР</td><td><strong>PRIMARY</strong></td><td>Конструктор</td><td>Copilot инженера</td><td>5 (long-term)</td></tr>
+<tr><td>Снижение потерь в сетях</td><td><strong>PRIMARY</strong></td><td>&mdash;</td><td>Аналитический copilot</td><td>6 (long-term)</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ==================== РОССЕТИ TIMELINE ==================== -->
+<section id="rosseti-timeline">
+<h2>Россети: Timeline (скорректированный)</h2>
+
+<div class="timeline">
+  <div class="timeline-item">
+    <div class="time">Месяц 0&ndash;2: Первый контакт</div>
+    <div class="desc">Подготовка Benchmark Demo на 50&ndash;100 НТД. Выход на Кравченко через ЦИПР / Ростелеком. Первая встреча + AI Readiness Audit.</div>
+  </div>
+  <div class="timeline-item">
+    <div class="time">Месяц 3&ndash;5: Workshop / Bootcamp (4 дня)</div>
+    <div class="desc">Аудит процессов. RAG-copilot на реальных НТД. Создание AI-агента в AI Force. Замер метрик (до/после). Презентация руководству.</div>
+  </div>
+  <div class="timeline-item success">
+    <div class="time">Месяц 5&ndash;9: Платный пилот (3&ndash;5M руб)</div>
+    <div class="desc">Россети МР, 200&ndash;500 пользователей. 3 use cases: поиск НТД, HR-вопросы, типовые отчёты. On-prem серверы Россети МР.</div>
+  </div>
+  <div class="timeline-item warn">
+    <div class="time">Месяц 9&ndash;15: Расширение пилота</div>
+    <div class="desc">500&ndash;1000 пользователей. Включение в план закупок. Начало сертификации ФСТЭК. Формирование ТЗ совместно с заказчиком.</div>
+  </div>
+  <div class="timeline-item success">
+    <div class="time">Месяц 15&ndash;18: Первый контракт (10&ndash;25M руб)</div>
+    <div class="desc">2 000&ndash;5 000 пользователей Россети МР. Copilots + AI Force (пакет). Конкурентная закупка по 223-ФЗ.</div>
+  </div>
+  <div class="timeline-item">
+    <div class="time">Месяц 18&ndash;24: Второе ДЗО</div>
+    <div class="desc">Россети Ленэнерго (workshop + пилот). Расширение Copilot на весь офисный персонал Россети МР (+5 000 users). Новые агенты.</div>
+  </div>
+  <div class="timeline-item success">
+    <div class="time">Месяц 24&ndash;36: Масштабирование 3&ndash;5 ДЗО</div>
+    <div class="desc">Центр, Урал, Тюмень. Copilot для инженеров (ТОиР). Централизованная лицензия Platform. ACV: 60&ndash;150M руб/год.</div>
+  </div>
+</div>
+
+<h3>MWS AI Bootcamp &mdash; Россети (4 дня)</h3>
+<div class="table-wrap">
+<table>
+<tr><th>День</th><th>Программа</th><th>Участники</th></tr>
+<tr><td><strong>День 1</strong></td><td>Аудит процессов. Выгрузка 500&ndash;2 000 НТД/ОРД в песочницу MWS (on-prem). Маппинг болей и KPI.</td><td>CIO Россети МР, руководители, IT-команда</td></tr>
+<tr><td><strong>День 2</strong></td><td>Настройка RAG-copilot на реальных НТД. A/B тест: поиск вручную vs через copilot.</td><td>+ 5&ndash;10 конечных пользователей</td></tr>
+<tr><td><strong>День 3</strong></td><td>Создание первого AI-агента в AI Force: HR-бот или агент для типового отчёта. Low-code.</td><td>+ 15&ndash;20 бизнес-пользователей</td></tr>
+<tr><td><strong>День 4</strong></td><td>Замер метрик (до/после). Презентация руководству. Обсуждение roadmap.</td><td>CIO + руководство + представитель Кравченко</td></tr>
+</table>
+</div>
+
+<h3>Метрики успеха workshop</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Метрика</th><th>Порог "хочу пилот"</th><th>Метод измерения</th></tr>
+<tr><td>Ускорение поиска НТД</td><td>&gt;5x (с 15&ndash;30 мин до 1&ndash;3 мин)</td><td>A/B тест: 10 типовых запросов</td></tr>
+<tr><td>Точность copilot</td><td>&gt;85% (релевантный документ в top-3)</td><td>Экспертная оценка 50 запросов</td></tr>
+<tr><td>NPS участников</td><td>&gt;40</td><td>Опрос</td></tr>
+<tr><td>"Aha moment"</td><td>Минимум 1 руководитель говорит "это нам нужно"</td><td>Качественная оценка</td></tr>
+</table>
+</div>
+
+<h3>Structured Rollout пилота</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Неделя</th><th>Действие</th><th>Пользователи</th></tr>
+<tr><td>1&ndash;2</td><td>"Ядро": 20&ndash;30 power users, персональный онбординг</td><td>20&ndash;30</td></tr>
+<tr><td>3&ndash;4</td><td>"Первый круг": расширение на отделы power users</td><td>100&ndash;150</td></tr>
+<tr><td>5&ndash;8</td><td>"Масштаб": все пользователи пилота</td><td>200&ndash;500</td></tr>
+<tr><td>9&ndash;12</td><td>Стабилизация, сбор метрик, подготовка к расширению</td><td>200&ndash;500</td></tr>
+</table>
+</div>
+
+<h3>Каналы захода (по вероятности)</h3>
+<div class="bar-chart">
+  <div class="bar-row"><div class="bar-label">Конференция / форум</div><div class="bar-track"><div class="bar-fill" style="width:35%;background:var(--accent)">35%</div></div><div class="bar-value">ЦИПР, ПМЭФ</div></div>
+  <div class="bar-row"><div class="bar-label">Через Ростелеком</div><div class="bar-track"><div class="bar-fill" style="width:30%;background:var(--cyan)">30%</div></div><div class="bar-value">Меморандум</div></div>
+  <div class="bar-row"><div class="bar-label">Direct outreach</div><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--green)">20%</div></div><div class="bar-value">LinkedIn</div></div>
+  <div class="bar-row"><div class="bar-label">Через интегратора</div><div class="bar-track"><div class="bar-fill" style="width:15%;background:var(--orange)">15%</div></div><div class="bar-value">Джет, ЛАНИТ</div></div>
+</div>
+</section>
+
+<!-- ==================== РОССЕТИ PRICING ==================== -->
+<section id="rosseti-pricing">
+<h2>Россети: Pricing (скорректированный)</h2>
+
+<h3>Модель: Hybrid (per-seat + per-agent + platform fee)</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Компонент</th><th>Цена</th><th>Комментарий</th></tr>
+<tr><td>Copilot (per-seat)</td><td>500&ndash;1 000 руб/user/мес</td><td>Ниже Glean ($50+), адаптировано для РФ</td></tr>
+<tr><td>AI Force (per-agent)</td><td>50 000&ndash;150 000 руб/агент/мес</td><td>Каждый активный агент</td></tr>
+<tr><td>Platform (лицензия)</td><td>500 000&ndash;1 500 000 руб/мес</td><td>On-prem серверная лицензия</td></tr>
+<tr><td>Professional Services</td><td>По запросу</td><td>Интеграция, кастомизация, обучение</td></tr>
+</table>
+</div>
+
+<h3>Калькуляция первого контракта</h3>
+<pre>
+2 000 пользователей x 600 руб/мес     = 1.2 млн руб/мес
+3 агента x 80 000 руб/мес             = 240 тыс руб/мес
+Платформа                              = 500 тыс руб/мес
+-------------------------------------------------------
+ИТОГО: ~1.94 млн руб/мес = ~23 млн руб/год (ACV)
+</pre>
+
+<h3>ACV по годам (скорректированный)</h3>
+<div class="bar-chart">
+  <div class="bar-row"><div class="bar-label">Пилот (мес 5&ndash;9)</div><div class="bar-track"><div class="bar-fill" style="width:3%;background:var(--accent)"></div></div><div class="bar-value">3&ndash;5M</div></div>
+  <div class="bar-row"><div class="bar-label">Контракт (мес 15&ndash;18)</div><div class="bar-track"><div class="bar-fill" style="width:12%;background:var(--accent)"></div></div><div class="bar-value">10&ndash;25M</div></div>
+  <div class="bar-row"><div class="bar-label">Expand (мес 18&ndash;24)</div><div class="bar-track"><div class="bar-fill" style="width:35%;background:var(--cyan)"></div></div><div class="bar-value">30&ndash;60M</div></div>
+  <div class="bar-row"><div class="bar-label">Scale (мес 24&ndash;36)</div><div class="bar-track"><div class="bar-fill" style="width:75%;background:var(--green)"></div></div><div class="bar-value">60&ndash;150M</div></div>
+</div>
+
+<h3>Юридическая форма</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Этап</th><th>Форма</th><th>Обоснование</th></tr>
+<tr><td>Пилот (3&ndash;5M)</td><td>Прямой контракт / единственный поставщик</td><td>Ниже порога крупных тендеров</td></tr>
+<tr><td>Контракт (10&ndash;25M)</td><td>Конкурентная закупка по 223-ФЗ</td><td>Пилот дает преимущество</td></tr>
+<tr><td>Year 2+</td><td>Рамочное соглашение на 2&ndash;3 года</td><td>Снижает транзакционные издержки</td></tr>
+<tr><td>Fallback</td><td>Субподряд через Ростелеком</td><td>Проще процедура, но ниже маржа 30&ndash;40%</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ==================== РОССЕТИ STAKEHOLDERS ==================== -->
+<section id="rosseti-stakeholders">
+<h2>Россети: Stakeholders</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Persona</th><th>ФИО</th><th>Мотивация</th><th>Стратегия</th><th>Риск</th></tr>
+<tr><td><strong>Стратегический sponsor</strong></td><td>Константин Кравченко (зам ГД по ЦТ)</td><td>KPI: реализация Стратегии ЦТ. Нужны AI-кейсы для отчётов</td><td>MWS = инструмент его Стратегии. Дать "историю успеха"</td><td style="color:var(--red)">Единственный bottleneck: один отказ = закрыты все 45 ДЗО</td></tr>
+<tr><td><strong>Тактический owner</strong></td><td>CIO Россети МР</td><td>KPI: % цифровизации (85% -> 95%)</td><td>Workshop + пилот в его периметре</td><td>Может предпочесть "сделать сами"</td></tr>
+<tr><td><strong>Blocker: ИБ</strong></td><td>Зам ГД по безопасности</td><td>Защита КИИ, уголовная ответственность</td><td>On-prem, Copilot НЕ взаимодействует с КИИ</td><td style="color:var(--red)">Может заблокировать на согласовании</td></tr>
+<tr><td><strong>Blocker: финансы</strong></td><td>Зам ГД по экономике</td><td>"Нет ROI, ещё один пилот"</td><td>Измеримые метрики до/после. Платный пилот</td><td>Может урезать бюджет</td></tr>
+<tr><td><strong>Champion в ДЗО</strong></td><td>Главный инженер Россети МР</td><td>Износ сетей, аварийность</td><td>Copilot для инженеров = помощник</td><td>Консервативен</td></tr>
+</table>
+</div>
+<p><strong>Стратегия двойного champion:</strong> Кравченко открывает двери (top-down). CIO Россети МР проводит пилот (bottom-up). Зависимость от одного ЛПР = single point of failure (прецедент: Михайлик ушёл в Минстрой в 2021).</p>
+</section>
+
+<!-- ==================== РОССЕТИ COMPETITIVE ==================== -->
+<section id="rosseti-competitive">
+<h2>Россети: Конкурентная среда</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Конкурент</th><th>Статус</th><th>Угроза</th><th>Нейтрализация</th></tr>
+<tr><td><strong>Сбер / GigaChat</strong></td><td>Россети &mdash; партнёр нацпроекта "ИИ"</td><td style="color:var(--orange)">30%</td><td>Фокус на энергетику. Сбер силён в banking. On-prem преимущество</td></tr>
+<tr><td><strong>Яндекс / YandexGPT</strong></td><td>Проектов с Россети не выявлено. Cloud-only</td><td style="color:var(--green)">15%</td><td>Cloud-only несовместим с КИИ. Закрепиться до on-prem Яндекс</td></tr>
+<tr><td><strong>1С</strong></td><td>Стратегический переход всего ландшафта</td><td style="color:var(--green)">Низкая (как AI)</td><td>Не конкурировать &mdash; интегрироваться. AI-надстройка поверх 1С</td></tr>
+<tr><td><strong>Ростелеком</strong></td><td>Меморандум по импортозамещению ПО</td><td style="color:var(--orange)">Средняя</td><td>Партнёрство = канал дистрибуции</td></tr>
+<tr><td><strong>Внутренняя разработка</strong></td><td>HR-система за 226M руб</td><td style="color:var(--red)">Высокая</td><td>Low-code = инструмент для ИХ команды. Время: MWS = 5 дней vs 2 года</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ==================== РОССЕТИ KPI ==================== -->
+<section id="rosseti-kpi">
+<h2>Россети: KPI по этапам</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Этап</th><th>KPI</th><th>Целевое значение</th><th>Kill criteria</th></tr>
+<tr><td>Workshop (мес 3&ndash;5)</td><td>Конверсия в пилот</td><td>&gt;50%</td><td style="color:var(--red)">Нет решения о пилоте через 60 дней</td></tr>
+<tr><td>Пилот</td><td>DAU</td><td>&gt;65% подключённых</td><td style="color:var(--red)">DAU &lt;30% к Day 30</td></tr>
+<tr><td>Пилот</td><td>Ускорение поиска НТД</td><td>&gt;5x</td><td style="color:var(--red)">Ускорение &lt;2x</td></tr>
+<tr><td>Пилот</td><td>NPS</td><td>&gt;30</td><td style="color:var(--red)">NPS &lt;10</td></tr>
+<tr><td>Контракт (мес 15&ndash;18)</td><td>ACV</td><td>&gt;10M руб</td><td style="color:var(--red)">ACV &lt;5M руб</td></tr>
+<tr><td>Year 2</td><td>Количество ДЗО</td><td>2+</td><td style="color:var(--red)">1 ДЗО после 24 мес</td></tr>
+<tr><td>Year 3</td><td>Cumulative revenue</td><td>&gt;60M руб</td><td style="color:var(--red)">&lt;30M руб</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ==================== АФК ПРОФИЛЬ ==================== -->
+<section id="afk-profile">
+<h2>АФК Система / Медси: Профиль</h2>
+
+<div class="stats">
+  <div class="stat-card accent"><div class="number">1.23</div><div class="label">Выручка АФК (трлн руб, 2024)</div></div>
+  <div class="stat-card cyan"><div class="number">61.4</div><div class="label">Выручка Медси (млрд руб, 2025)</div></div>
+  <div class="stat-card green"><div class="number">6 000</div><div class="label">Врачей в Медси</div></div>
+  <div class="stat-card orange"><div class="number">138</div><div class="label">Клиник Медси</div></div>
+</div>
+
+<h3>Портфельные компании АФК</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Компания</th><th>Отрасль</th><th>Выручка</th><th>Доля АФК</th><th>Стадия</th></tr>
+<tr><td><strong>МТС</strong></td><td>Телеком/экосистема</td><td>807.2 млрд (2025)</td><td>~50%</td><td>Зрелая, ~65 000 чел.</td></tr>
+<tr><td><strong>Медси</strong></td><td>Медицина</td><td>61.4 млрд (2025, +22%)</td><td>~95%</td><td>Быстрорастущая, преIPO</td></tr>
+<tr><td>Степь</td><td>Агрохолдинг</td><td>103.6 млрд (2024)</td><td>~92%</td><td>Растущая, преIPO</td></tr>
+<tr><td>Segezha</td><td>Лесопром</td><td>101.9 млрд (2024)</td><td>62.2%</td><td>Кризисная (убыток 22.3 млрд)</td></tr>
+<tr><td>Эталон</td><td>Девелопмент</td><td>130.9 млрд (2024)</td><td>~30%</td><td>Растущая</td></tr>
+<tr><td>Биннофарм</td><td>Фарма</td><td>36.7 млрд (2024)</td><td>~75%</td><td>Растущая, преIPO</td></tr>
+<tr><td>Cosmos Hotel</td><td>Гостиничный</td><td>~19 млрд (2025)</td><td>~100%</td><td>Растущая, преIPO</td></tr>
+</table>
+</div>
+
+<h3>Профиль Медси</h3>
+<div class="card-grid">
+  <div class="card"><h4>Pre-IPO мотивация</h4><p>CEO лично заинтересован в AI-narrative для повышения оценки. Рынок AI-медицины: 12 -> 78 млрд руб к 2030 (x6.5).</p><span class="tag tag-green">Попутный ветер</span></div>
+  <div class="card"><h4>Регуляторика</h4><p>С сентября 2025 разрешено AI в телемедицине. Медицинские данные = спецкатегория ПД (ст. 10, 152-ФЗ) &mdash; только on-premise.</p><span class="tag tag-accent">On-prem = must</span></div>
+  <div class="card"><h4>Ключевой use case</h4><p>Врачи тратят до 40% времени на документооборот = 2400 врачей-FTE на бумажную работу. AI-скрайбер автоматизирует 50&ndash;70%.</p><span class="tag tag-green">Понятный ROI</span></div>
+  <div class="card"><h4>Минимальный конфликт</h4><p>Медицинская специфика (МИС, DICOM, МКБ-10) далека от компетенций MWS AI (МТС). Они &mdash; горизонтальная платформа.</p><span class="tag tag-orange">Нишевой обход</span></div>
+</div>
+</section>
+
+<!-- ==================== АФК ENTRY ==================== -->
+<section id="afk-entry">
+<h2>АФК: Entry Point скоринг</h2>
+<div class="table-wrap">
+<table>
+<tr><th>ДЗО</th><th>Релевантность (1&ndash;5)</th><th>Deal size (млн руб)</th><th>Скорость (1&ndash;5)</th><th>Конфликт с MWS AI (1&ndash;5)</th><th>Рекомендация</th></tr>
+<tr><td><strong>Медси</strong></td><td style="color:var(--green)"><strong>5</strong></td><td>30&ndash;80</td><td style="color:var(--green)"><strong>4</strong></td><td style="color:var(--green)"><strong>1</strong></td><td style="color:var(--green);font-weight:700">START HERE</td></tr>
+<tr><td>Степь</td><td>3</td><td>10&ndash;25</td><td>3</td><td>1</td><td style="color:var(--green)">Параллельно</td></tr>
+<tr><td>Корп. центр</td><td>4</td><td>15&ndash;40</td><td>2</td><td>3</td><td>SECOND WAVE</td></tr>
+<tr><td>Cosmos Hotel</td><td>3</td><td>8&ndash;20</td><td>3</td><td>1</td><td>SECOND WAVE</td></tr>
+<tr><td>Биннофарм</td><td>3</td><td>8&ndash;18</td><td>3</td><td>1</td><td>SECOND WAVE</td></tr>
+<tr><td>МТС</td><td>5</td><td>100&ndash;300</td><td>1</td><td style="color:var(--red)"><strong>5</strong></td><td style="color:var(--red);font-weight:700">SKIP (прямой конфликт)</td></tr>
+<tr><td>Segezha</td><td>2</td><td>5&ndash;15</td><td>1</td><td>2</td><td style="color:var(--red)">SKIP (кризис)</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ==================== АФК vs MWS AI ==================== -->
+<section id="afk-mws">
+<h2>Стратегия vs MWS AI (ex-MTS AI)</h2>
+
+<div class="warning">
+  <div class="warning-title">MWS AI &mdash; прямой конкурент по горизонтальной платформе</div>
+  <p>MWS AI Agents Platform (4+ млрд руб инвестиций) &mdash; прямой аналог. МТС генерирует 60% выручки и 80% OIBDA холдинга. Каждый рубль внешнему вендору = удар по стратегическому активу.</p>
+</div>
+
+<h3>Карта пересечений</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Область</th><th>MWS AI (МТС)</th><th>Наш продукт</th><th>Пересечение</th></tr>
+<tr><td>Low-code конструктор</td><td>MWS AI Agents Platform</td><td>AI Force</td><td style="color:var(--red)"><strong>ПРЯМОЕ</strong></td></tr>
+<tr><td>Корпоративные ассистенты</td><td>Готовые решения</td><td>Copilots</td><td style="color:var(--red)"><strong>ПРЯМОЕ</strong></td></tr>
+<tr><td>Медицинский AI</td><td style="color:var(--green)"><strong>НЕТ</strong> экспертизы</td><td>AI-скрайбер, copilot</td><td style="color:var(--green)"><strong>НЕТ</strong></td></tr>
+<tr><td>AgriTech AI</td><td style="color:var(--green)"><strong>НЕТ</strong></td><td>Агро-copilot</td><td style="color:var(--green)"><strong>НЕТ</strong></td></tr>
+<tr><td>On-premise</td><td>Cloud-first (MWS Cloud)</td><td>On-premise first</td><td style="color:var(--cyan)"><strong>ДИФФЕРЕНЦИАЦИЯ</strong></td></tr>
+</table>
+</div>
+
+<div class="verdict">
+  <div class="verdict-title">Рекомендованная стратегия: AVOID + отраслевой обход</div>
+  <p>1. Заходим как "медицинский AI", НЕ как "платформа агентов". 2. Никогда не критикуем MWS AI. 3. Не обращаемся в корпцентр АФК первыми. 4. После proof в Медси &mdash; предложить MWS AI интеграцию как ISV.</p>
+</div>
+</section>
+
+<!-- ==================== АФК TIMELINE ==================== -->
+<section id="afk-timeline">
+<h2>АФК / Медси: Timeline</h2>
+
+<div class="timeline">
+  <div class="timeline-item">
+    <div class="time">Месяц 0&ndash;2: Первый контакт</div>
+    <div class="desc">Каналы: MTS Startup Hub, медконференции, через 1С-франчайзи. НЕ через корпцентр АФК.</div>
+  </div>
+  <div class="timeline-item">
+    <div class="time">Месяц 2&ndash;4: Workshop "AI-клиника" (3 дня)</div>
+    <div class="desc">1 клиника, 20&ndash;30 врачей. AI-скрайбер на реальных шаблонах. Целевые метрики: экономия времени &gt;25%, accuracy &gt;90%.</div>
+  </div>
+  <div class="timeline-item success">
+    <div class="time">Месяц 4&ndash;7: Пилот (0 руб для клиента)</div>
+    <div class="desc">1&ndash;2 клиники, 50&ndash;100 врачей. AI-скрайбер + автоматизация выписок + HR-copilot. Стоимость для MWS: 1.5&ndash;2.5M руб.</div>
+  </div>
+  <div class="timeline-item success">
+    <div class="time">Месяц 7&ndash;12: Первый контракт (5&ndash;15M руб)</div>
+    <div class="desc">3&ndash;5 клиник, 150&ndash;300 врачей + HR-copilot 15 000 сотрудников. Pricing: 2 000&ndash;3 000 руб/врач/мес.</div>
+  </div>
+  <div class="timeline-item warn">
+    <div class="time">Год 2: Expand внутри Медси</div>
+    <div class="desc">Масштабирование на 138 клиник (6 000 врачей). Маршрутизация пациентов, AI-телемедицина. ACV: 30&ndash;60M руб.</div>
+  </div>
+</div>
+</section>
+
+<!-- ==================== АФК МАСШТАБИРОВАНИЕ ==================== -->
+<section id="afk-scale">
+<h2>АФК: Масштабирование на холдинг</h2>
+
+<div class="warning">
+  <div class="warning-title">Вердикт: маловероятно без партнёрства с MWS AI</div>
+  <p>MWS AI как preferred vendor (4+ млрд инвестиций), корпоративный центр координирует общие платформы, МТС генерирует 80% OIBDA холдинга. Масштабирование на 5+ ДЗО: вероятность <strong>15&ndash;25%</strong>.</p>
+</div>
+
+<h3>Реалистичный сценарий</h3>
+<div class="table-wrap">
+<table>
+<tr><th>ДЗО</th><th>Вероятность</th><th>ACV Year 3</th><th>Продукты</th></tr>
+<tr><td><strong>Медси (full deploy)</strong></td><td style="color:var(--green)">35&ndash;45%</td><td>30&ndash;60M руб</td><td>AI-скрайбер, маршрутизация, телемед, HR</td></tr>
+<tr><td>Степь</td><td style="color:var(--orange)">20&ndash;30%</td><td>10&ndash;25M руб</td><td>Контрактные агенты, агро-copilot, HR</td></tr>
+<tr><td>Масштабирование 5+ ДЗО</td><td style="color:var(--red)">15&ndash;25%</td><td>&mdash;</td><td>Блокируется MWS AI</td></tr>
+</table>
+</div>
+
+<h3>Альтернативные стратегии</h3>
+<div class="card-grid">
+  <div class="card"><h4>ISV-партнёрство с MWS AI</h4><p>Наши вертикальные решения НА платформе MWS AI. Win-win: они получают контент, мы &mdash; масштаб.</p><span class="tag tag-green">40% вероятность</span></div>
+  <div class="card"><h4>Медси как reference</h4><p>Использовать для внешних клиентов без попытки масштабирования на АФК.</p><span class="tag tag-accent">Безопасный путь</span></div>
+  <div class="card"><h4>Отказ от АФК</h4><p>В пользу других холдингов с КИИ: РЖД, Газпром нефть, Транснефть.</p><span class="tag tag-orange">Альтернатива</span></div>
+</div>
+
+<h3>Pricing Медси (скорректированный)</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Продукт</th><th>Pricing</th><th>Gross Margin</th></tr>
+<tr><td>AI-скрайбер (медицина)</td><td>2 000&ndash;3 000 руб/врач/мес</td><td>75&ndash;80%</td></tr>
+<tr><td>HR-copilot</td><td>100&ndash;150 руб/сотрудник/мес</td><td>70&ndash;80%</td></tr>
+<tr><td>AI-агенты (маршрутизация)</td><td>500&ndash;1 500 руб/user/мес</td><td>65&ndash;73%</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ==================== ДОМ РФ ==================== -->
+<section id="domrf">
+<h2>Дом РФ: Краткая карточка</h2>
+
+<div class="stats">
+  <div class="stat-card accent"><div class="number">6.4</div><div class="label">Активы (трлн руб, 2025)</div></div>
+  <div class="stat-card cyan"><div class="number">88.8</div><div class="label">Чистая прибыль (млрд, +35%)</div></div>
+  <div class="stat-card green"><div class="number">8 000+</div><div class="label">Сотрудники</div></div>
+  <div class="stat-card orange"><div class="number">1 500</div><div class="label">IT-специалисты</div></div>
+</div>
+
+<h3>Entry point: через ДОМ.РФ Технологии</h3>
+<p>IT-дочка, 150+ цифровых сервисов. Позиционирование: не замена внутренней команды, а инфраструктурная платформа, ускоряющая их roadmap в 3&ndash;5x.</p>
+
+<h3>Приоритетные use cases</h3>
+<div class="card-grid">
+  <div class="card"><h4>Верификация документов застройщиков</h4><p>Интеллектуальные агенты для обработки проектных деклараций.</p></div>
+  <div class="card"><h4>Предиктивные модели ЕИСЖС</h4><p>Скоринг рисков застройщиков на данных единой информсистемы.</p></div>
+  <div class="card"><h4>LLM-агенты для аналитики</h4><p>Natural language -> SQL/insights по базе ЕИСЖС.</p></div>
+</div>
+
+<h3>Deal size (скорректированный)</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Этап</th><th>Оригинал</th><th>Скорректировано</th></tr>
+<tr><td>Пилот / первый контракт</td><td>30&ndash;60M</td><td><strong>3&ndash;10M руб</strong></td></tr>
+<tr><td>Expand (год 2)</td><td>100&ndash;200M</td><td>20&ndash;50M руб</td></tr>
+<tr><td>Стратегический (год 3+)</td><td>300&ndash;500M</td><td>50&ndash;100M руб</td></tr>
+</table>
+</div>
+
+<div class="orange-box">
+  <div class="orange-title">Рекомендация: не раньше Year 2</div>
+  <p>Заходить после получения reference в Россети (месяц 18&ndash;24). Без reference &mdash; шансы близки к нулю. Сильная внутренняя IT-команда (1 500 чел.), уже строят свою платформу AI-агентов. Плотная конкуренция: Sever.ai, Platforma, Сбер, Яндекс.</p>
+</div>
+</section>
+
+<!-- ==================== PIPELINE ==================== -->
+<section id="pipeline">
+<h2>Pipeline: 3 сценария на 3 года</h2>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('opt')">Оптимистичный (15&ndash;20%)</button>
+  <button class="tab-btn" onclick="showTab('base')">Базовый (35&ndash;45%)</button>
+  <button class="tab-btn" onclick="showTab('min')">Минимальный (55&ndash;65%)</button>
+</div>
+
+<div class="tab-panel active" id="tab-opt">
+<p><strong>Требует:</strong> всё по плану, Кравченко = champion, MWS AI не блокирует, каждый пилот конвертируется.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Квартал</th><th>Россети</th><th>АФК (Медси)</th><th>Дом РФ</th><th>Revenue</th><th>Cumulative</th></tr>
+<tr><td>Q3 2026</td><td>Workshop</td><td>Outreach</td><td>&mdash;</td><td>0</td><td>0</td></tr>
+<tr><td>Q4 2026</td><td>Пилот (1.5M)</td><td>Workshop</td><td>&mdash;</td><td>1.5M</td><td>1.5M</td></tr>
+<tr><td>Q1 2027</td><td>Пилот (2M)</td><td>Пилот (0)</td><td>&mdash;</td><td>2M</td><td>3.5M</td></tr>
+<tr><td>Q2 2027</td><td>Контракт (5M)</td><td>Контракт (4M)</td><td>&mdash;</td><td>9M</td><td>12.5M</td></tr>
+<tr><td>Q3 2027</td><td>Расширение (6M)</td><td>Expand (5M)</td><td>Outreach</td><td>11M</td><td>23.5M</td></tr>
+<tr><td>Q4 2027</td><td>+ДЗО2 (8M)</td><td>Expand (7M)</td><td>Workshop</td><td>15M</td><td>38.5M</td></tr>
+<tr><td>Q1 2028</td><td>3 ДЗО (12M)</td><td>Full (10M)</td><td>Пилот (2M)</td><td>24M</td><td>62.5M</td></tr>
+<tr><td>Q2 2028</td><td>4 ДЗО (15M)</td><td>+Степь (5M)</td><td>Контракт (5M)</td><td>25M</td><td>87.5M</td></tr>
+<tr><td>Q3 2028</td><td>5 ДЗО (18M)</td><td>Медси+Степь (12M)</td><td>Expand (7M)</td><td>37M</td><td>124.5M</td></tr>
+<tr><td>Q4 2028</td><td>6 ДЗО (22M)</td><td>+3 ДЗО (15M)</td><td>Expand (8M)</td><td>45M</td><td>169.5M</td></tr>
+<tr><td>Q1 2029</td><td>Platform (25M)</td><td>Рамочный (18M)</td><td>Банк (10M)</td><td>53M</td><td>222.5M</td></tr>
+<tr><td>Q2 2029</td><td>10 ДЗО (30M)</td><td>5 ДЗО (20M)</td><td>Full (12M)</td><td>62M</td><td style="color:var(--green);font-weight:700">285M</td></tr>
+</table>
+</div>
+<p><strong>Итого оптимистичный: ~285M руб за 3 года. ACV Year 3: ~180&ndash;250M руб/год.</strong></p>
+</div>
+
+<div class="tab-panel" id="tab-base">
+<p><strong>Первые контракты на 6&ndash;12 мес позже.</strong> Россети &mdash; основной клиент. АФК &mdash; только Медси.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Квартал</th><th>Россети</th><th>АФК (Медси)</th><th>Дом РФ</th><th>Revenue</th><th>Cumulative</th></tr>
+<tr><td>Q3 2026</td><td>Подготовка</td><td>Outreach</td><td>&mdash;</td><td>0</td><td>0</td></tr>
+<tr><td>Q4 2026</td><td>Workshop</td><td>Workshop</td><td>&mdash;</td><td>0</td><td>0</td></tr>
+<tr><td>Q1 2027</td><td>Пилот (1.5M)</td><td>Пилот (0)</td><td>&mdash;</td><td>1.5M</td><td>1.5M</td></tr>
+<tr><td>Q2 2027</td><td>Пилот (2M)</td><td>Пилот (0)</td><td>&mdash;</td><td>2M</td><td>3.5M</td></tr>
+<tr><td>Q3 2027</td><td>Расширение (3M)</td><td>Контракт (3M)</td><td>&mdash;</td><td>6M</td><td>9.5M</td></tr>
+<tr><td>Q4 2027</td><td>Контракт (5M)</td><td>Expand (4M)</td><td>&mdash;</td><td>9M</td><td>18.5M</td></tr>
+<tr><td>Q1 2028</td><td>Expand МР (6M)</td><td>Expand (5M)</td><td>Outreach</td><td>11M</td><td>29.5M</td></tr>
+<tr><td>Q2 2028</td><td>+Ленэнерго (4M)</td><td>Expand (5M)</td><td>Workshop</td><td>9M</td><td>38.5M</td></tr>
+<tr><td>Q3 2028</td><td>2 ДЗО (8M)</td><td>Full Медси (6M)</td><td>Пилот (1.5M)</td><td>15.5M</td><td>54M</td></tr>
+<tr><td>Q4 2028</td><td>2 ДЗО (9M)</td><td>Full Медси (7M)</td><td>Контракт (3M)</td><td>19M</td><td>73M</td></tr>
+<tr><td>Q1 2029</td><td>3 ДЗО (11M)</td><td>Медси (8M)</td><td>Expand (4M)</td><td>23M</td><td>96M</td></tr>
+<tr><td>Q2 2029</td><td>3&ndash;4 ДЗО (13M)</td><td>Медси (8M)</td><td>Expand (5M)</td><td>26M</td><td style="color:var(--accent2);font-weight:700">122M</td></tr>
+</table>
+</div>
+<p><strong>Итого базовый: ~120&ndash;180M руб за 3 года. ACV Year 3: ~60&ndash;100M руб/год.</strong></p>
+</div>
+
+<div class="tab-panel" id="tab-min">
+<p><strong>2&ndash;3 пилота.</strong> Россети МР + Медси. Без expand на холдинги.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Период</th><th>Россети</th><th>АФК (Медси)</th><th>Revenue</th><th>Cumulative</th></tr>
+<tr><td>Q3&ndash;Q4 2026</td><td>Подготовка, workshop</td><td>Outreach</td><td>0</td><td>0</td></tr>
+<tr><td>Q1&ndash;Q2 2027</td><td>Пилот (3M)</td><td>Workshop + пилот (0)</td><td>3M</td><td>3M</td></tr>
+<tr><td>Q3&ndash;Q4 2027</td><td>Расширение (5M)</td><td>Контракт (3M)</td><td>8M</td><td>11M</td></tr>
+<tr><td>Q1&ndash;Q2 2028</td><td>Контракт (8M)</td><td>Expand (5M)</td><td>13M</td><td>24M</td></tr>
+<tr><td>Q3&ndash;Q4 2028</td><td>Expand МР (10M)</td><td>Expand (6M)</td><td>16M</td><td>40M</td></tr>
+<tr><td>Q1&ndash;Q2 2029</td><td>+Ленэнерго (8M)</td><td>Медси (7M) + Дом РФ (2M)</td><td>17M</td><td style="color:var(--orange);font-weight:700">57M</td></tr>
+</table>
+</div>
+<p><strong>Итого минимальный: ~50&ndash;80M руб за 3 года. ACV Year 3: ~30&ndash;50M руб/год.</strong></p>
+</div>
+
+<h3>Кумулятивная выручка &mdash; визуализация</h3>
+<pre>
+             Q2'26  Q4'26  Q2'27  Q4'27  Q2'28  Q4'28  Q2'29
+Оптимист:      0     1.5   12.5   38.5   87.5  169.5   285
+Базовый:       0      0     3.5   18.5   38.5    73    122
+Минимальный:   0      0      3      11     24     40     57
+</pre>
+</section>
+
+<!-- ==================== UNIT ECONOMICS ==================== -->
+<section id="unit-economics">
+<h2>Unit Economics (базовый сценарий)</h2>
+
+<div class="table-wrap">
+<table>
+<tr><th>Метрика</th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr>
+<tr><td><strong>Revenue</strong></td><td>10&ndash;20M руб</td><td>30&ndash;60M руб</td><td>60&ndash;100M руб</td></tr>
+<tr><td><strong>Gross Margin</strong></td><td>45&ndash;55%</td><td>55&ndash;65%</td><td>60&ndash;70%</td></tr>
+<tr><td><strong>Operating Margin</strong></td><td>-30% to -10%</td><td>0&ndash;15%</td><td>15&ndash;30%</td></tr>
+<tr><td>Пользователи</td><td>500&ndash;2 000</td><td>3 000&ndash;8 000</td><td>8 000&ndash;15 000</td></tr>
+<tr><td>Активные ДЗО/клиенты</td><td>1&ndash;2</td><td>2&ndash;4</td><td>4&ndash;6</td></tr>
+<tr><td>Team size</td><td>8&ndash;12</td><td>12&ndash;18</td><td>15&ndash;25</td></tr>
+</table>
+</div>
+
+<h3>Маржинальность по продуктам</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Продукт</th><th>Pricing</th><th>COGS/user</th><th>Gross Margin</th></tr>
+<tr><td>Copilot (НТД/HR)</td><td>500&ndash;1 000 руб/user/мес</td><td>100&ndash;250 руб</td><td style="color:var(--green)">70&ndash;80%</td></tr>
+<tr><td>AI-скрайбер (медицина)</td><td>2 000&ndash;3 000 руб/врач/мес</td><td>500&ndash;800 руб</td><td style="color:var(--green)">73&ndash;80%</td></tr>
+<tr><td>AI Force (per-agent)</td><td>50K&ndash;150K руб/агент/мес</td><td>15K&ndash;40K руб</td><td>65&ndash;75%</td></tr>
+<tr><td>Platform (on-prem)</td><td>500K&ndash;1.5M руб/мес</td><td>100K&ndash;300K руб</td><td style="color:var(--green)">75&ndash;85%</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ==================== BREAK-EVEN ==================== -->
+<section id="breakeven">
+<h2>Break-even Analysis</h2>
+
+<div class="table-wrap">
+<table>
+<tr><th>Сценарий</th><th>Burn rate</th><th>Cumulative burn</th><th>Break-even</th><th>Runway нужен</th></tr>
+<tr><td>Оптимистичный</td><td>8&ndash;12M/мес</td><td>150&ndash;200M</td><td style="color:var(--green)">Мес 18&ndash;24</td><td>200M</td></tr>
+<tr><td><strong>Базовый</strong></td><td>8&ndash;12M/мес</td><td>200&ndash;300M</td><td style="color:var(--orange)">Мес 24&ndash;30</td><td><strong>250&ndash;350M</strong></td></tr>
+<tr><td>Минимальный</td><td>8&ndash;12M/мес</td><td>250&ndash;360M</td><td style="color:var(--red)">Мес 30&ndash;36</td><td>300&ndash;400M</td></tr>
+</table>
+</div>
+
+<p><strong>Команда:</strong> 8&ndash;12 человек (3 sales, 5&ndash;7 engineering, 1&ndash;2 product). При масштабировании Year 3: 15&ndash;25 человек.</p>
+
+<h3>Минимально жизнеспособный сценарий (worst case, но рабочий)</h3>
+<pre>
+Месяц 0-6:   Bootcamp в Россети МР. Параллельно: демо для Медси.
+Месяц 6-12:  Платный пилот Россети МР (3-5M). Workshop Ленэнерго.
+Месяц 12-18: Расширение пилота Россети МР (10-15M). Пилот Медси (3-5M).
+Месяц 18-24: Первый полноценный контракт Россети (15-25M). Масштаб Медси (10M).
+Месяц 24-36: Expand на 2-3 ДЗО Россети (30-50M). Итого: 60-100M cumulative.
+</pre>
+</section>
+
+<!-- ==================== РИСКИ ==================== -->
+<section id="risks">
+<h2>Топ-5 рисков</h2>
+
+<div class="card-grid">
+  <div class="card" style="border-left: 3px solid var(--red)">
+    <h4>Риск 1: 223-ФЗ блокирует контракт (40%)</h4>
+    <p>Конкурентная закупка выигрывается другим. Процедура занимает 6+ мес вместо 2&ndash;3. Задержка &mdash; упущено конкурентное окно.</p>
+    <span class="tag tag-red">Impact: Высокий</span>
+  </div>
+  <div class="card" style="border-left: 3px solid var(--red)">
+    <h4>Риск 2: Сбер/Яндекс запускают AI для энергетики (30%)</h4>
+    <p>GigaChat Enterprise получает отраслевой модуль. Яндекс выходит с on-prem. Потеря structural advantage, ценовая война.</p>
+    <span class="tag tag-red">Impact: Критический</span>
+  </div>
+  <div class="card" style="border-left: 3px solid var(--red)">
+    <h4>Риск 3: MWS AI блокирует АФК (35&ndash;45%)</h4>
+    <p>MWS AI лоббирует отказ. Корпцентр запрещает внешних AI-вендоров. Потеря второго клиента.</p>
+    <span class="tag tag-red">Impact: Критический</span>
+  </div>
+  <div class="card" style="border-left: 3px solid var(--orange)">
+    <h4>Риск 4: Пилот не показал ROI (25%)</h4>
+    <p>Низкое качество документов (сканы, OCR). DAU &lt;30%. Сопротивление пользователей. Потрачены 6&ndash;9 месяцев.</p>
+    <span class="tag tag-orange">Impact: Высокий</span>
+  </div>
+  <div class="card" style="border-left: 3px solid var(--orange)">
+    <h4>Риск 5: Нет конкурентного преимущества (35%)</h4>
+    <p>Продукт = "ещё одна платформа". Клиенты спрашивают "чем вы отличаетесь?" &mdash; нет ответа. Проигрыш тендера.</p>
+    <span class="tag tag-red">Impact: Критический</span>
+  </div>
+</div>
+</section>
+
+<!-- ==================== PLAN B/C ==================== -->
+<section id="planbc">
+<h2>Plan B / Plan C</h2>
+
+<details>
+<summary>Риск 1: 223-ФЗ блокирует контракт</summary>
+<div class="details-content">
+<p><strong>Plan B:</strong> Малые пилоты через прямые контракты до 500 тыс руб. Формирование ТЗ совместно с заказчиком (advantage в тендере).</p>
+<p><strong>Plan C:</strong> Заход через Ростелеком как субподрядчик. Маржа ниже на 30&ndash;40%, но доступ быстрее.</p>
+</div>
+</details>
+
+<details>
+<summary>Риск 2: Сбер/Яндекс запускают AI для энергетики</summary>
+<div class="details-content">
+<p><strong>Plan B:</strong> Углубление интеграции с системами Россети (1С, GIS). Чем больше коннекторов &mdash; тем выше switching cost.</p>
+<p><strong>Plan C:</strong> Закрепление в 3+ ДЗО до прихода конкурента. При >5 000 пользователей замена нецелесообразна.</p>
+</div>
+</details>
+
+<details>
+<summary>Риск 3: MWS AI блокирует работу в АФК</summary>
+<div class="details-content">
+<p><strong>Plan B:</strong> Партнёрство с MWS AI как ISV &mdash; наши вертикальные решения НА ИХ платформе.</p>
+<p><strong>Plan C:</strong> Полный отказ от АФК в пользу других холдингов (РЖД, Газпром нефть, Транснефть). Медси &mdash; reference для внешних клиентов.</p>
+</div>
+</details>
+
+<details>
+<summary>Риск 4: Пилот не показал ROI</summary>
+<div class="details-content">
+<p><strong>Plan B:</strong> Structured rollout (65&ndash;78% DAU vs 12&ndash;22%). Pre-selection документов. Если нет wow за 7 дней &mdash; менять scope на HR-copilot.</p>
+<p><strong>Plan C:</strong> Переключиться на Россети Ленэнерго (второе по цифровизации ДЗО, +56% г/г). Свежий старт.</p>
+</div>
+</details>
+
+<details>
+<summary>Риск 5: Нет конкурентного преимущества</summary>
+<div class="details-content">
+<p><strong>Plan B:</strong> 3&ndash;6 мес инвестиций в отраслевую глубину ДО выхода на клиента: RAG-модели на НТД, сертификация ФСТЭК, интеграция с 1С, 2&ndash;3 демо-кейса.</p>
+<p><strong>Plan C:</strong> Pivot на узкую вертикаль. Вместо "MWS AI Agents Platform" &mdash; "MWS Energy AI". Нишевое позиционирование.</p>
+</div>
+</details>
+</section>
+
+<!-- ==================== NEXT 30 DAYS ==================== -->
+<section id="next30">
+<h2>Первые 30 дней</h2>
+
+<h3>Неделя 1&ndash;2: Подготовка продукта</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Действие</th><th>Ответственный</th><th>Результат</th></tr>
+<tr><td>Проверить статус Реестра Минцифры</td><td>Product / Legal</td><td>Статус (без этого 0 шансов)</td></tr>
+<tr><td>Benchmark Demo: RAG-copilot на 50&ndash;100 НТД энергетики</td><td>Engineering (2 чел, 5 дней)</td><td>Работающая демонстрация без NDA</td></tr>
+<tr><td>Оценить статус сертификации ФСТЭК</td><td>Product / Security</td><td>План с дедлайнами (6&ndash;12 мес)</td></tr>
+<tr><td>Коннектор с 1С:Документооборот</td><td>Engineering (1 чел, 10 дней)</td><td>API-коннектор для импорта документов</td></tr>
+</table>
+</div>
+
+<h3>Неделя 2&ndash;3: Sales-материалы</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Материал</th><th>Содержание</th><th>Формат</th></tr>
+<tr><td>One-pager для Кравченко</td><td>Проблема -> Решение -> ROI -> Предложение (workshop 4 дня)</td><td>PDF, 1 стр</td></tr>
+<tr><td>ROI-калькулятор</td><td>Интерактивный: кол-во сотрудников x время на поиск x ставка</td><td>Excel</td></tr>
+<tr><td>Pitch deck "MWS AI для энергетики"</td><td>10&ndash;12 слайдов. On-prem, low-code, энергетика</td><td>PPTX</td></tr>
+<tr><td>Pitch deck "AI-скрайбер для Медси"</td><td>8&ndash;10 слайдов. Экономия времени, pre-IPO, on-prem</td><td>PPTX</td></tr>
+<tr><td>Competitive battle card</td><td>MWS vs GigaChat vs YandexGPT vs MWS AI (МТС): 15 параметров</td><td>PDF, 2 стр</td></tr>
+</table>
+</div>
+
+<h3>Неделя 3&ndash;4: Networking</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Действие</th><th>Цель</th><th>Канал</th></tr>
+<tr><td>Регистрация на ЦИПР (июнь 2026)</td><td>Встреча с Кравченко</td><td>Регистрация + запрос на встречу</td></tr>
+<tr><td>Контакты Ростелеком (AI-направление)</td><td>Совместный заход в Россети</td><td>LinkedIn, отраслевые контакты</td></tr>
+<tr><td>IT-директор Медси</td><td>Первый звонок</td><td>Через 1С-интегратора или MTS Startup Hub</td></tr>
+<tr><td>Медицинские AI-конференции</td><td>Присутствие / доклад</td><td>Календарь конференций</td></tr>
+<tr><td>Мониторинг tenders.mts.ru / zakupki.gov.ru</td><td>Тендеры Россети на AI</td><td>Еженедельно</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ==================== CHECKLISTS ==================== -->
+<section id="checklists">
+<h2>Чеклисты готовности</h2>
+
+<h3>К первой встрече с Россети</h3>
+<ul class="checklist">
+  <li>Продукт включён в Реестр Минцифры (или процесс запущен с подтверждённым сроком)</li>
+  <li>On-prem deployment работает и протестирован</li>
+  <li>Benchmark Demo на НТД энергетики работает с accuracy &gt;85%</li>
+  <li>Базовый коннектор с 1С готов (или в разработке с ETA)</li>
+  <li>Процесс сертификации ФСТЭК запущен (или план с дедлайнами)</li>
+  <li>One-pager для Кравченко готов и прорецензирован</li>
+  <li>ROI-калькулятор готов с данными по Россети</li>
+  <li>Pitch deck адаптирован под энергетику</li>
+  <li>Команда для workshop сформирована (2 SE + 1 Product + 1 AE)</li>
+  <li>Бюджет на workshop утверждён (650K &mdash; 1M руб)</li>
+  <li>Competitive battle card готов (vs Сбер, Яндекс, Ростелеком)</li>
+  <li>Изучены все публичные выступления Кравченко за последний год</li>
+  <li>Определены 2&ndash;3 конференции для первого контакта (Q2&ndash;Q3 2026)</li>
+</ul>
+
+<h3>К первой встрече с Медси</h3>
+<ul class="checklist">
+  <li>AI-скрайбер работает на медицинских шаблонах (хотя бы демо-данные)</li>
+  <li>Понимание МИС Медси (какая система, версия, возможности интеграции)</li>
+  <li>Pitch deck "AI для медицины" готов</li>
+  <li>ROI-калькулятор адаптирован (6 000 врачей x время на документацию)</li>
+  <li>Подготовлены ответы на вопрос "почему не MWS AI?"</li>
+  <li>Найден канал входа (MTS Startup Hub / медконференция / 1С-франчайзи)</li>
+  <li>Бюджет на бесплатный пилот утверждён (1.5&ndash;2.5M руб)</li>
+</ul>
+</section>
+
+<!-- ==================== CONTACTS ==================== -->
+<section id="contacts">
+<h2>Карта ключевых контактов</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Уровень</th><th>Контакт</th><th>Компания</th><th>Цель</th><th>Приоритет</th></tr>
+<tr><td>Стратегический sponsor</td><td><strong>Константин Кравченко</strong> (зам ГД по ЦТ)</td><td>Россети</td><td>Санкция бюджета, двери в ДЗО</td><td style="color:var(--green);font-weight:700">#1</td></tr>
+<tr><td>Тактический owner</td><td>CIO Россети МР</td><td>Россети МР</td><td>Workshop и пилот</td><td style="color:var(--green);font-weight:700">#1</td></tr>
+<tr><td>Технический блокер</td><td>Зам ГД по безопасности</td><td>Россети</td><td>Согласование ИБ</td><td style="color:var(--red)">Критичный</td></tr>
+<tr><td>Партнёр-канал</td><td>Руководитель AI Ростелеком</td><td>Ростелеком</td><td>Совместный заход</td><td style="color:var(--accent2)">#2</td></tr>
+<tr><td>Entry point Медси</td><td>CEO Медси</td><td>Медси</td><td>Executive sponsor</td><td style="color:var(--accent2)">#2</td></tr>
+<tr><td>Entry point Медси</td><td>IT-директор Медси</td><td>Медси</td><td>Технический gatekeeper</td><td style="color:var(--accent2)">#2</td></tr>
+<tr><td>Нейтрализация</td><td><strong>Андрей Калинин</strong> (CEO MWS AI)</td><td>MWS AI / МТС</td><td>Партнёрство (Year 2+)</td><td>Отложенный</td></tr>
+<tr><td>Entry point Дом РФ</td><td>Рук. ДОМ.РФ Технологии</td><td>Дом РФ</td><td>Технический контрпарт</td><td>Year 2+</td></tr>
+<tr><td>Entry Степь</td><td>Али Узденов (упр. партнёр АФК)</td><td>АФК / Степь</td><td>Вход в агросектор</td><td>Параллельный</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ==================== DEEP RESEARCH: РОССЕТИ ==================== -->
+<section id="deep-rosseti">
+<h2>Deep Research: Россети</h2>
+
+<details>
+<summary>IT-ландшафт и системы</summary>
+<div class="details-content">
+<div class="table-wrap">
+<table>
+<tr><th>Категория</th><th>Системы</th><th>Статус</th></tr>
+<tr><td>ERP/Бухучет</td><td>SAP -> 1С</td><td>Активная миграция с 2024</td></tr>
+<tr><td>Управление активами (EAM)</td><td>SAP PM -> 1С:ТОИР</td><td>Тендеры на замену 2024</td></tr>
+<tr><td>HR/Зарплата</td><td>SAP HCM -> собственная разработка</td><td>Тендер 226 млн руб</td></tr>
+<tr><td>SCADA/АСУ ТП</td><td>Различные (импортные)</td><td>Объекты КИИ, импортозамещение</td></tr>
+<tr><td>GIS</td><td>Управление сетевыми активами</td><td>Работает</td></tr>
+<tr><td>Техприсоединение</td><td>Портал + моб. приложение</td><td>Модернизация 371 млн (2024)</td></tr>
+</table>
+</div>
+
+<h4>Импортозамещение SAP (ключевой процесс)</h4>
+<div class="table-wrap">
+<table>
+<tr><th>Проект</th><th>Бюджет</th><th>Сроки</th></tr>
+<tr><td>Замена SAP на 1С (Россети Тюмень)</td><td>148.2 млн руб</td><td>10 месяцев</td></tr>
+<tr><td>Переход бухучета на 1С (Россети МР)</td><td>~400 млн руб</td><td>2024&ndash;2025</td></tr>
+<tr><td>Разработка HR-системы</td><td>226 млн руб</td><td>2024&ndash;2025</td></tr>
+<tr><td>Модернизация техприсоединения</td><td>371 млн руб</td><td>2 года</td></tr>
+<tr><td>Поддержка SAP (КИСУ) переходный период</td><td>1.5 млрд руб</td><td>2024&ndash;2027 (3 года)</td></tr>
+</table>
+</div>
+</div>
+</details>
+
+<details>
+<summary>AI/ML инициативы</summary>
+<div class="details-content">
+<div class="table-wrap">
+<table>
+<tr><th>Направление</th><th>Описание</th><th>Стадия</th></tr>
+<tr><td>БПЛА + CV для инспекций ЛЭП</td><td>3D-моделирование, дефектоскопия, автовыявление дефектов изоляторов</td><td>Пилоты</td></tr>
+<tr><td>Предиктивное обслуживание</td><td>Переход от планово-предупредительных ремонтов к predictive maintenance</td><td>Концепция</td></tr>
+<tr><td>Цифровая подстанция</td><td>Автоматизация и интеллектуализация</td><td>Внедрение</td></tr>
+<tr><td>Smart Grid</td><td>Интеллектуальные сети с автореконфигурацией</td><td>Стратегический приоритет</td></tr>
+</table>
+</div>
+<p><strong>Важно:</strong> Россети &mdash; партнёр нацпроекта "Искусственный интеллект". Конкретных AI-подрядчиков НЕ выявлено &mdash; рынок AI не занят.</p>
+</div>
+</details>
+
+<details>
+<summary>Боли и неэффективности</summary>
+<div class="details-content">
+<h4>Потери в сетях</h4>
+<p>Средний уровень ~10%, на Сев. Кавказе 15&ndash;25%. Абсолютные потери ~100 млрд кВт*ч/год = <strong>~80&ndash;100 млрд руб/год</strong>. Снижение на 0.5 п.п. = экономия 5&ndash;8 млрд руб/год.</p>
+
+<h4>ТОиР</h4>
+<p>Износ оборудования до 77.8% (Томск). 611 700 подстанций, 2.6 млн км ЛЭП. Планирование ремонтов &mdash; преимущественно планово-предупредительное.</p>
+
+<h4>Документооборот</h4>
+<p>Десятки тысяч НТД/ПТД. Многоуровневые согласования. Сотрудники тратят часы на поиск актуальных документов. 45 ДЗО, разные форматы.</p>
+
+<h4>HR (235 000 чел.)</h4>
+<p>Дефицит линейного персонала, текучка в регионах. Несчастные случаи (строгие требования Ростехнадзора). Регулярные аттестации по электробезопасности.</p>
+
+<h4>Клиентский сервис</h4>
+<p>Техприсоединение &mdash; "болезненный" процесс. Массовые жалобы в ФАС. Нарушения сроков. Сотни тысяч обращений в год.</p>
+</div>
+</details>
+
+<details>
+<summary>Регуляторные особенности (КИИ)</summary>
+<div class="details-content">
+<div class="table-wrap">
+<table>
+<tr><th>Требование</th><th>Описание</th></tr>
+<tr><td>Статус</td><td>Субъект КИИ (187-ФЗ). Регулятор: ФСТЭК</td></tr>
+<tr><td>On-premise</td><td><strong>Обязательно</strong> для систем с КИИ. Облачные &mdash; только для некритичных</td></tr>
+<tr><td>Реестр Минцифры</td><td>ПО должно быть в реестре отечественного ПО</td></tr>
+<tr><td>Сертификация ФСТЭК</td><td>Для средств защиты информации</td></tr>
+<tr><td>Нарушения (2025)</td><td>&gt;1100 нарушений по РФ, 98% &mdash; несоответствие реестру</td></tr>
+<tr><td>Ответственность</td><td>Уголовная, до 10 лет за нарушение безопасности КИИ</td></tr>
+</table>
+</div>
+</div>
+</details>
+
+<details>
+<summary>Сводная таблица возможностей</summary>
+<div class="details-content">
+<div class="table-wrap">
+<table>
+<tr><th>Параметр</th><th>Оценка</th></tr>
+<tr><td>TAM внутри Россети</td><td>500 млн &ndash; 1.5 млрд руб/год</td></tr>
+<tr><td>Готовность к AI</td><td>Средняя (стратегия есть, внедрение раннее)</td></tr>
+<tr><td>Конкурентная среда</td><td>Низкая (AI-рынок не занят)</td></tr>
+<tr><td>Барьеры входа</td><td>Высокие (КИИ, 223-ФЗ, on-prem, Реестр)</td></tr>
+<tr><td>Цикл продажи</td><td>12&ndash;18 месяцев</td></tr>
+<tr><td>Ключевое ЛПР</td><td>Константин Кравченко</td></tr>
+<tr><td>Лучшее ДЗО для пилота</td><td>Россети МР / Ленэнерго</td></tr>
+</table>
+</div>
+</div>
+</details>
+</section>
+
+<!-- ==================== DEEP RESEARCH: АФК ==================== -->
+<section id="deep-afk">
+<h2>Deep Research: АФК Система</h2>
+
+<details>
+<summary>IT-ландшафт холдинга</summary>
+<div class="details-content">
+<p><strong>Гибридная модель:</strong> децентрализованная IT-разработка (каждая ДЗО имеет свои команды) + централизованные shared services (закупки ЕЦО, кадровый учет).</p>
+<div class="table-wrap">
+<table>
+<tr><th>Компания</th><th>ERP</th><th>HR</th><th>Специализированные</th></tr>
+<tr><td>МТС</td><td>SAP / собственные</td><td>1С:ЗУП, собственные</td><td>Биллинг, OSS/BSS</td></tr>
+<tr><td>Медси</td><td>1С</td><td>1С:ЗУП</td><td>МИС (медицинская ИС)</td></tr>
+<tr><td>Segezha</td><td>1С</td><td>1С:ЗУП КОРП</td><td>MES, АСУ ТП</td></tr>
+<tr><td>Степь</td><td>1С</td><td>1С</td><td>AgriTech-платформы</td></tr>
+<tr><td>Корп. центр</td><td>1С:Управление холдингом</td><td>1С:ЗУП</td><td>Закупочная система ЕЦО</td></tr>
+</table>
+</div>
+<p><strong>1С &mdash; де-факто стандарт</strong> для учетных систем по всему холдингу.</p>
+</div>
+</details>
+
+<details>
+<summary>MWS AI (ex-MTS AI) &mdash; детальный профиль конкурента</summary>
+<div class="details-content">
+<h4>Ключевые продукты:</h4>
+<ul>
+  <li><strong>MWS AI Agents Platform</strong> &mdash; low-code платформа (визуальный конструктор, любые LLM)</li>
+  <li><strong>Cotype</strong> &mdash; собственная LLM (1-е поколение на Mistral, 2-е &mdash; Cotype Pro 2 на Qwen 2.5)</li>
+  <li>Готовые решения: корпоративные ассистенты, HR- и юр. AI-ассистенты</li>
+</ul>
+<h4>Финансовые показатели:</h4>
+<ul>
+  <li>Выручка MWS AI 2024: 4.36 млрд руб</li>
+  <li>Выручка MWS 2025: 6.9 млрд руб (+60%)</li>
+  <li>Инвестиции: 4 млрд (платформа) + 1 млрд (LLM) + 7.5 млрд (AI-облако)</li>
+  <li>Цель 2028: 10% рынка AI России, 11 млрд внешней выручки</li>
+</ul>
+<h4>Руководство:</h4>
+<ul>
+  <li>Павел Воронин &mdash; 1VP по технологиям МТС / CEO MWS</li>
+  <li>Андрей Калинин &mdash; CEO MWS AI (экс-VP AI VK)</li>
+  <li>Дмитрий Марков &mdash; исполнительный директор MWS AI</li>
+</ul>
+<h4>Мониторинг (еженедельно):</h4>
+<ul>
+  <li>Анонсы вертикальных решений (медицина, агро) &mdash; триггер для ускорения</li>
+  <li>Найм медицинских/агро специалистов</li>
+  <li>tenders.mts.ru &mdash; тендеры на AI в Медси/Степь</li>
+  <li>Каталог MWS AI Agents Platform &mdash; отраслевые агенты</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>Боли ДЗО (для AI)</summary>
+<div class="details-content">
+<h4>Корпоративный центр</h4>
+<p>Консолидация отчетности из 15+ ДЗО, поиск синергий, due diligence для M&A.</p>
+
+<h4>Медси (15 000+ сотрудников, 138 клиник)</h4>
+<p>Врачи тратят 40% времени на документооборот. Субоптимальная маршрутизация пациентов. Масштабирование телемедицины.</p>
+
+<h4>Степь (~10 000 сотрудников)</h4>
+<p>Прогнозирование урожайности. Точное внесение удобрений. Smart-контракты с поставщиками.</p>
+
+<h4>Общие боли для всех ДЗО</h4>
+<p>HR-процессы (100 000+ сотрудников), документооборот, compliance, внутренний поиск информации.</p>
+</div>
+</details>
+
+<details>
+<summary>IT-бюджеты ДЗО (оценка)</summary>
+<div class="details-content">
+<div class="table-wrap">
+<table>
+<tr><th>Компания</th><th>IT-бюджет (млрд руб)</th><th>Обоснование</th></tr>
+<tr><td>МТС</td><td>80&ndash;100</td><td>~10&ndash;12% от выручки</td></tr>
+<tr><td>МТС на AI</td><td>12&ndash;15</td><td>7.5 (облако) + 4 (агенты) + LLM</td></tr>
+<tr><td>Медси</td><td>2&ndash;3</td><td>~4&ndash;5% от выручки</td></tr>
+<tr><td>Segezha</td><td>1&ndash;2</td><td>~1.5% от выручки</td></tr>
+<tr><td>Степь</td><td>1&ndash;1.5</td><td>500 млн + текущие</td></tr>
+<tr><td><strong>Итого группа</strong></td><td><strong>~90&ndash;120</strong></td><td>Без CAPEX МТС</td></tr>
+</table>
+</div>
+</div>
+</details>
+
+<details>
+<summary>Параллельный entry point &mdash; Степь</summary>
+<div class="details-content">
+<div class="table-wrap">
+<table>
+<tr><th>Месяц</th><th>Активность</th><th>ACV</th></tr>
+<tr><td>0&ndash;2</td><td>Выход через Али Узденова или IT-директора через 1С-интегратора</td><td>0</td></tr>
+<tr><td>2&ndash;4</td><td>Workshop: AI-агенты для анализа контрактов (10&ndash;20 реальных контрактов)</td><td>0</td></tr>
+<tr><td>4&ndash;7</td><td>Pilot: 50 users (контракты) + 100 users (HR-copilot)</td><td>0</td></tr>
+<tr><td>7&ndash;12</td><td>Контракт: 10 000 сотрудников x 200 руб/мес + flat 500K/мес</td><td>~30M</td></tr>
+<tr><td>12&ndash;18</td><td>Expand: copilot агрономов, прогнозирование, smart-контракты</td><td>~50M</td></tr>
+</table>
+</div>
+</div>
+</details>
+</section>
+
+<!-- ==================== DEEP RESEARCH: ДОМ РФ ==================== -->
+<section id="deep-domrf">
+<h2>Deep Research: Дом РФ</h2>
+
+<details>
+<summary>Цифровые платформы и AI-инициативы</summary>
+<div class="details-content">
+<div class="table-wrap">
+<table>
+<tr><th>Платформа</th><th>Назначение</th><th>Масштаб</th></tr>
+<tr><td><strong>ЕИСЖС</strong></td><td>Единая информсистема жилищного строительства</td><td>Ежедневный сбор данных по всему первичному рынку РФ</td></tr>
+<tr><td>наш.дом.рф</td><td>Портал для граждан: реестр застройщиков</td><td>Публичный сервис</td></tr>
+<tr><td>Цифровая ипотека</td><td>Электронное оформление сделок</td><td>Интеграция с банками и Росреестром</td></tr>
+<tr><td>ДОМ.IDP</td><td>Интеллектуальная обработка документов</td><td>Внутренняя платформа</td></tr>
+</table>
+</div>
+
+<h4>AI-инициативы:</h4>
+<ul>
+  <li>17% цифровых решений в стройотрасли на базе ИИ</li>
+  <li>Член Альянса в сфере ИИ, возглавляет клуб разработчиков (40+ организаций)</li>
+  <li>Реестр отечественных ИИ-решений в стройотрасли</li>
+  <li>Computer vision для мониторинга стройплощадок</li>
+  <li><strong>Собственная платформа AI-агентов</strong> &mdash; первый агент для проверки кода</li>
+  <li>Отраслевой полигон данных на базе ЕИСЖС</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>Топ-3 боли для AI</summary>
+<div class="details-content">
+<h4>1. Обработка документации</h4>
+<p>Десятки тысяч ипотечных заявок, проектных деклараций, актов проверок ежедневно. AI-решение: агенты для верификации документов. Потенциал: сокращение ручной обработки на 60&ndash;70%.</p>
+
+<h4>2. Мониторинг рисков строительных проектов</h4>
+<p>Тысячи объектов, необходимость раннего выявления проблемных застройщиков. Данные есть в ЕИСЖС, аналитика недостаточна. Потенциал: предотвращение убытков Фонда на миллиарды.</p>
+
+<h4>3. Масштабирование аналитики</h4>
+<p>Фактический регулятор данных стройотрасли. Сейчас &mdash; экспертные оценки + базовая аналитика. LLM-агенты для NL -> SQL, генеративные отчёты, автоматизация мастер-планирования.</p>
+</div>
+</details>
+
+<details>
+<summary>Сложность захода (оценка)</summary>
+<div class="details-content">
+<div class="table-wrap">
+<table>
+<tr><th>Фактор</th><th>Оценка</th><th>Комментарий</th></tr>
+<tr><td>Процедура закупки</td><td>Средняя</td><td>223-ФЗ (гибче 44-ФЗ), но IPO повышает требования</td></tr>
+<tr><td>Внутренняя экспертиза</td><td style="color:var(--red)">Высокая</td><td>1 500 IT-специалистов, собственная AI-платформа</td></tr>
+<tr><td>Конкуренция</td><td style="color:var(--red)">Высокая</td><td>Sever.ai, Platforma, Сбер, Яндекс</td></tr>
+<tr><td>On-premise потребность</td><td style="color:var(--green)">Высокая</td><td>Государственные данные ЕИСЖС, ПД заёмщиков</td></tr>
+<tr><td>Зрелость заказчика</td><td style="color:var(--red)">Высокая</td><td>Понимают AI, уже внедряют &mdash; требовательны</td></tr>
+</table>
+</div>
+</div>
+</details>
+</section>
+
+<!-- ==================== STEELMANNING ==================== -->
+<section id="steelmanning">
+<h2>Steelmanning: Почему это может сработать</h2>
+
+<div class="card-grid">
+  <div class="card" style="border-top: 3px solid var(--green)">
+    <h4>1. Рынок AI в Россети структурно не занят</h4>
+    <p>IT-бюджет 25&ndash;35 млрд, Стратегия ЦТ утверждена, ни Сбер ни Яндекс не имеют позиций. Окно реально, но временно: 12&ndash;24 месяца.</p>
+  </div>
+  <div class="card" style="border-top: 3px solid var(--green)">
+    <h4>2. Entry points обходят барьеры</h4>
+    <p>Copilot НТД не затрагивает КИИ, Медси &mdash; частная клиника, pre-IPO, далека от MWS AI. Обе точки минимизируют трение.</p>
+  </div>
+  <div class="card" style="border-top: 3px solid var(--green)">
+    <h4>3. Холдинговая структура = мультипликатор</h4>
+    <p>45 ДЗО Россети с идентичными процессами. ЕЦО АФК &mdash; одна аккредитация = 20+ ДЗО. Glean: $60K -> $500K за 9 мес.</p>
+  </div>
+  <div class="card" style="border-top: 3px solid var(--green)">
+    <h4>4. On-premise = structural advantage</h4>
+    <p>187-ФЗ (КИИ) и 152-ФЗ (медПД) исключают облачных конкурентов. Не маркетинг, а регуляторный барьер. Higher switching cost.</p>
+  </div>
+  <div class="card" style="border-top: 3px solid var(--green)">
+    <h4>5. Конвергенция факторов</h4>
+    <p>Импортозамещение SAP + pre-IPO Медси + AI в телемедицине (сент. 2025). Такая конвергенция &mdash; редкость, 12&ndash;18 мес.</p>
+  </div>
+</div>
+</section>
+
+<!-- ==================== ADVERSARIAL ==================== -->
+<section id="adversarial">
+<h2>Adversarial: Почему это может провалиться</h2>
+
+<div class="card-grid">
+  <div class="card" style="border-top: 3px solid var(--red)">
+    <h4>1. АФК Система = территория конкурента</h4>
+    <p>MWS AI (ex-MTS AI) &mdash; 4+ млрд инвестиций, preferred vendor. МТС = 60% выручки и 80% OIBDA. Каждый рубль внешнему = удар по стратегическому активу.</p>
+  </div>
+  <div class="card" style="border-top: 3px solid var(--red)">
+    <h4>2. Россети = крепость КИИ (годы)</h4>
+    <p>Уголовная ответственность до 10 лет. ИБ-комитет. 223-ФЗ. План закупок за 6&ndash;12 мес. Bottleneck Кравченко. HR-система за 226M = паттерн "build > buy".</p>
+  </div>
+  <div class="card" style="border-top: 3px solid var(--red)">
+    <h4>3. Unit-экономика on-prem AI</h4>
+    <p>FDE при ACV &lt;$500K = убыток. Контракты 5&ndash;15M руб далеко ниже порога. 85% CFO не могут найти ROI. M365 Copilot = 40&ndash;70% shelfware.</p>
+  </div>
+  <div class="card" style="border-top: 3px solid var(--red)">
+    <h4>4. Статистика против стартапа</h4>
+    <p>95% enterprise AI = zero EBIT impact. 42% AI-инициатив свёрнуты в 2025. 30%+ GenAI умирают после POC. IBM Watson: $5B+ свёрнут.</p>
+  </div>
+  <div class="card" style="border-top: 3px solid var(--red)">
+    <h4>5. Фаза разочарования</h4>
+    <p>Trough of disillusionment. CFO требуют ROI до покупки. IT-бюджет забит SAP-миграцией. "Пустое поле" может значить отсутствие спроса.</p>
+  </div>
+</div>
+</section>
+
+<!-- ==================== VERIFICATION ==================== -->
+<section id="verification">
+<h2>Верификация 5 предпосылок</h2>
+
+<div class="table-wrap">
+<table>
+<tr><th>Предпосылка</th><th>Вердикт</th><th>Коррекция</th></tr>
+<tr><td><strong>Timeline 6&ndash;12 мес</strong></td><td style="color:var(--orange)">ЧАСТИЧНО</td><td>Россети: реально 12&ndash;18 мес. Медси: 6&ndash;9 мес</td></tr>
+<tr><td><strong>Deal size 30&ndash;80M</strong></td><td style="color:var(--orange)">ЧАСТИЧНО (завышена)</td><td>Первый контракт: 3&ndash;10M. Expand: 10&ndash;25M. Завышение в 2&ndash;3x</td></tr>
+<tr><td><strong>Конкуренция с гигантами</strong></td><td style="color:var(--red)">НЕ ПОДТВЕРЖДЕНА</td><td>Сосуществование в микро-нише, не конкуренция. Нет уникальной технологии</td></tr>
+<tr><td><strong>"Дочка -> холдинг"</strong></td><td style="color:var(--orange)">ЧАСТИЧНО</td><td>Россети: 30&ndash;40%. АФК: 15&ndash;25% (блокирует MWS AI)</td></tr>
+<tr><td><strong>Конкурентное преимущество</strong></td><td style="color:var(--red)">НЕ ПОДТВЕРЖДЕНА</td><td>"On-prem + low-code" = категория, не преимущество. Нет метрик, кейсов, патентов</td></tr>
+</table>
+</div>
+
+<h3>Результат дебатов</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Раунд</th><th>Критерий</th><th>Адвокат</th><th>Скептик</th></tr>
+<tr><td rowspan="3">Раунд 1</td><td>Качество доказательств</td><td>7</td><td>8</td></tr>
+<tr><td>Логическая связность</td><td>8</td><td>7</td></tr>
+<tr><td><strong>Итого</strong></td><td><strong>21</strong></td><td><strong>22</strong></td></tr>
+<tr><td rowspan="3">Раунд 2</td><td>Качество доказательств</td><td>8</td><td>7</td></tr>
+<tr><td>Логическая связность</td><td>8</td><td>8</td></tr>
+<tr><td><strong>Итого</strong></td><td><strong>24</strong></td><td><strong>22</strong></td></tr>
+</table>
+</div>
+<p><strong>Результат: CONTESTED</strong> &mdash; ни одна сторона не одержала убедительной победы. Стратегия жизнеспособна при существенной коррекции.</p>
+</section>
+
+<!-- ==================== SYNTHESIS ==================== -->
+<section id="synthesis">
+<h2>Синтез</h2>
+
+<h3>Что выдержало проверку</h3>
+<div class="card-grid">
+  <div class="card" style="border-left:3px solid var(--green)"><h4>Окно в Россети реально</h4><p>AI не занят, стратегия ЦТ утверждена, бюджеты растут. Факт.</p></div>
+  <div class="card" style="border-left:3px solid var(--green)"><h4>Медси &mdash; жизнеспособна</h4><p>Pre-IPO, разрешённый AI, боль 40% документооборота. Минимальный конфликт с MWS AI.</p></div>
+  <div class="card" style="border-left:3px solid var(--green)"><h4>On-premise = structural advantage</h4><p>Регуляторный барьер, исключающий облачных. Работает для Россети.</p></div>
+  <div class="card" style="border-left:3px solid var(--green)"><h4>Land-and-expand работает</h4><p>45 ДЗО, ЕЦО &mdash; механизм есть. Но конверсия ниже заявленной.</p></div>
+</div>
+
+<h3>Что ослаблено</h3>
+<div class="card-grid">
+  <div class="card" style="border-left:3px solid var(--red)"><h4>Timeline завышен</h4><p>Реально 12&ndash;18 мес (Россети), 6&ndash;9 мес (Медси). Pipeline 500M -> за 4&ndash;5 лет.</p></div>
+  <div class="card" style="border-left:3px solid var(--red)"><h4>Deal size в 2&ndash;3x</h4><p>Первый контракт 3&ndash;10M, не 30&ndash;80M.</p></div>
+  <div class="card" style="border-left:3px solid var(--red)"><h4>АФК = toxic asset</h4><p>MWS AI как preferred vendor делает масштабирование маловероятным.</p></div>
+  <div class="card" style="border-left:3px solid var(--red)"><h4>Преимущество не артикулировано</h4><p>"On-prem + low-code" = категория, не дифференциация.</p></div>
+</div>
+
+<h3>Итоговая оценка реалистичности</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Сценарий</th><th>Вероятность</th><th>Pipeline 3 года</th><th>Комментарий</th></tr>
+<tr><td>Оптимистичный</td><td style="color:var(--text2)">15&ndash;20%</td><td>500M+ руб</td><td>Всё по плану, каждый пилот конвертируется</td></tr>
+<tr><td><strong>Базовый</strong></td><td style="color:var(--accent2);font-weight:700">35&ndash;45%</td><td><strong>150&ndash;250M руб</strong></td><td>Контракты на 12&ndash;18 мес позже. АФК только Медси</td></tr>
+<tr><td>Минимально жизнеспособный</td><td style="color:var(--green)">55&ndash;65%</td><td>50&ndash;100M руб</td><td>2&ndash;3 пилота, без expand. Break-even 24&ndash;30 мес</td></tr>
+<tr><td>Провал</td><td style="color:var(--red)">20&ndash;30%</td><td>&lt;20M руб</td><td>Пилоты не конвертируются, runway кончается</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ==================== ELEVATOR PITCHES ==================== -->
+<section id="elevators">
+<h2>Elevator Pitches</h2>
+
+<h3>Для Кравченко (Россети, зам ГД по ЦТ)</h3>
+<blockquote>"Константин, у вас 235 тысяч человек и десятки тысяч НТД. Каждый инженер тратит час в день на поиск нужного регламента. Мы поставим AI-copilot on-prem, который за 5 дней workshop покажет 10x ускорение поиска &mdash; на ваших реальных документах, в вашем контуре. А конструктор позволит каждому ДЗО создавать своих агентов без программистов."</blockquote>
+
+<h3>Для CIO / IT-директора ДЗО</h3>
+<blockquote>"Вы переходите на 1С, строите новый IT-ландшафт. AI-слой поверх 1С &mdash; это не ещё одна система, а интеллектуальная надстройка. Copilot для документов, агент для контактного центра, помощник для инженеров. Всё on-prem, в Реестре Минцифры, без облака. Workshop 3 дня &mdash; и вы увидите результат на своих данных."</blockquote>
+
+<h3>Для главного инженера ДЗО</h3>
+<blockquote>"Ваши мастера участков тратят по часу в день на поиск инструкций и регламентов. При износе сетей 70%+ каждая минута аварийного простоя стоит денег. AI-помощник, который мгновенно находит нужный документ, подсказывает порядок действий и помогает заполнить акт &mdash; это не будущее, это работает сейчас. Покажем за 3 дня."</blockquote>
+
+<h3>Для Медси</h3>
+<blockquote>"Ваши 6000 врачей тратят до 40% рабочего времени на документацию &mdash; это эквивалент 2400 врачей-FTE. При стоимости врача 150&ndash;200 тыс. руб/мес &mdash; это 360&ndash;480 млн руб/мес на бумажную работу. AI-скрайбер автоматизирует 50&ndash;70%. Перед IPO это рост пропускной способности клиник на 15&ndash;25% без найма. Пилот в одной клинике: 0 руб."</blockquote>
+</section>
+
+<!-- ==================== GLOSSARY ==================== -->
+<section id="glossary">
+<h2>Глоссарий</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Термин</th><th>Расшифровка</th></tr>
+<tr><td><strong>КИИ</strong></td><td>Критическая информационная инфраструктура (187-ФЗ)</td></tr>
+<tr><td><strong>НТД</strong></td><td>Нормативно-техническая документация</td></tr>
+<tr><td><strong>ОРД</strong></td><td>Организационно-распорядительная документация</td></tr>
+<tr><td><strong>ДЗО</strong></td><td>Дочерние и зависимые общества</td></tr>
+<tr><td><strong>ЕЦО</strong></td><td>Единый центр обслуживания (закупочная платформа АФК)</td></tr>
+<tr><td><strong>223-ФЗ</strong></td><td>Федеральный закон о закупках товаров отдельными видами юр. лиц</td></tr>
+<tr><td><strong>152-ФЗ</strong></td><td>Федеральный закон о персональных данных</td></tr>
+<tr><td><strong>187-ФЗ</strong></td><td>Федеральный закон о безопасности КИИ</td></tr>
+<tr><td><strong>ФСТЭК</strong></td><td>Федеральная служба по техническому и экспортному контролю</td></tr>
+<tr><td><strong>ЕИСЖС</strong></td><td>Единая информационная система жилищного строительства</td></tr>
+<tr><td><strong>ТОиР</strong></td><td>Техническое обслуживание и ремонт</td></tr>
+<tr><td><strong>SCADA</strong></td><td>Supervisory Control and Data Acquisition (АСУ ТП)</td></tr>
+<tr><td><strong>ACV</strong></td><td>Annual Contract Value (годовой объём контракта)</td></tr>
+<tr><td><strong>DAU</strong></td><td>Daily Active Users</td></tr>
+<tr><td><strong>RAG</strong></td><td>Retrieval-Augmented Generation</td></tr>
+<tr><td><strong>LTV</strong></td><td>Lifetime Value (ценность клиента за весь период)</td></tr>
+<tr><td><strong>CAC</strong></td><td>Customer Acquisition Cost</td></tr>
+<tr><td><strong>MWS AI</strong></td><td>ex-MTS AI, дочка МТС, AI-центр компетенций, прямой конкурент</td></tr>
+<tr><td><strong>МИС</strong></td><td>Медицинская информационная система</td></tr>
+<tr><td><strong>FDE</strong></td><td>Forward Deployed Engineer</td></tr>
+</table>
+</div>
+</section>
+
+<div style="text-align:center;padding:40px 0;color:var(--text2);font-size:12px;border-top:1px solid var(--border);margin-top:40px;">
+  MWS AI Enterprise GTM Playbook v1.0 &middot; 14 апреля 2026<br>
+  Метод: Deep Research (Phase 1) + Deal Simulation (Phase 2) + Мульти-агентные дебаты (Phase 3)<br>
+  Все финансовые оценки &mdash; диапазонные, скорректированные по результатам Phase 3
+</div>
+
+</div><!-- /main -->
+
+<script>
+// Smooth scroll
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const id = link.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Close mobile sidebar
+      document.querySelector('.sidebar').classList.remove('open');
+    }
+  });
+});
+
+// Active state on scroll
+const sections = document.querySelectorAll('section, .hero');
+const navLinks = document.querySelectorAll('.nav-link');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => { if (s.id) observer.observe(s); });
+
+// Tabs
+function showTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// Hamburger close on outside click
+document.addEventListener('click', e => {
+  const sidebar = document.querySelector('.sidebar');
+  const hamburger = document.querySelector('.hamburger');
+  if (sidebar.classList.contains('open') && !sidebar.contains(e.target) && !hamburger.contains(e.target)) {
+    sidebar.classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>
